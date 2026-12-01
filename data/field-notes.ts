@@ -39,7 +39,7 @@ export const tailCacheSeries = [
     title: "Same write rate, different winner",
     date: "2026-11-23",
     summary: "Both Java caches handled about 2,500 updates a second. Changing which records got updated reversed which cache gave the quicker response near the slow end.",
-    evidence: [["Preprint and paired results", "22485c7d787d0dd866a05a5e447ba2ba8d9ff80d/docs/preprint/MANUSCRIPT.md"], ["November 23 load tests and rejected timing pilots", "3b342fc3cc17e542a89a06d3fbf5563955058657/docs/nov23-popos-followup/README.md"], ["Timing and G1 audit", "22485c7d787d0dd866a05a5e447ba2ba8d9ff80d/docs/preprint/timing-audit.json"]],
+    evidence: [["November 23 load tests and rejected timing pilots", "3b342fc3cc17e542a89a06d3fbf5563955058657/docs/nov23-popos-followup/README.md"], ["Timing and G1 audit", "22485c7d787d0dd866a05a5e447ba2ba8d9ff80d/docs/preprint/timing-audit.json"]],
   },
 ] as const;
 

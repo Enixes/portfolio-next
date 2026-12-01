@@ -1,3 +1,4 @@
+import { TailCachePublication } from "@/components/TailCachePublication";
 import { tailCacheSeries, milestoneDate, notePath } from "@/data/field-notes";
 import { BoardEndCue } from "./BoardEndCue";
 import { TailCacheSketch } from "./TailCacheSketch";
@@ -15,6 +16,7 @@ export function FieldNotesBoard({ standalone = false }: { standalone?: boolean }
             <p className="tc-label">Performance engineering</p>
             <h3>TailCache</h3>
             <p className="tc-deck">We built a shared cache at a hackathon. I wanted to know why some requests take so much longer than others.</p>
+            <TailCachePublication />
             <TailCacheSketch />
             <a className="tc-start" href={notePath(tailCacheSeries[0].slug)}>Read from the start <span aria-hidden="true">→</span></a>
           </section>

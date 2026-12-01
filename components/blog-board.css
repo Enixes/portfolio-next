@@ -31,6 +31,8 @@
 .tc-label { margin: 0; color: var(--tc-teal); text-transform: uppercase; letter-spacing: .12em; }
 .tc-cover h3 { margin: 15px 0 8px; font: 700 clamp(42px, 5vw, 76px)/.99 Georgia, serif; letter-spacing: -.075em; }
 .tc-deck { max-width: 29ch; margin: 0; color: #485548; font: italic clamp(18px, 1.8vw, 25px)/1.35 Georgia, serif; }
+.tc-publication { margin: 12px 0; color: #485548; font: 14px/1.5 var(--sans); }
+.tc-publication a { color: var(--tc-teal); text-decoration: underline; text-underline-offset: .15em; }
 .tc-sketch { display: block; width: min(82%, 278px); height: auto; margin: 16px auto; }
 .tc-start { display: inline-flex; gap: 18px; align-items: center; padding: 9px 14px; border-radius: 2px 4px 3px 2px; color: #fffaf0; background: var(--tc-teal); font: 600 13px/1.5 var(--mono); }
 .tc-start:hover { background: #173e36; }

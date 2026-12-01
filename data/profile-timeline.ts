@@ -1,3 +1,4 @@
+import { tailCachePublication } from "@/data/tailcache";
 import { cv } from "./cv";
 
 export type ProfileMilestone = {
@@ -129,15 +130,16 @@ export const profileMilestones: ProfileMilestone[] = [
     paragraphs: [], proof: [{ label: "IONathon recognition", href: "https://lnkd.in/p/g48cHXEA" }],
   },
   {
-    id: "current", year: "Now", title: "Benchmarking TailCache; building an AI assistant", aside: "The next chapter is in pencil.", chapter: "Current projects",
-    highlight: "Studying tail latency and building an assistant with persistent state.", tone: "yellow", doodle: "pencil",
+    id: "current", year: "Now", title: "TailCache preprint and a personal AI assistant", aside: "The next chapter is in pencil.", chapter: "Current projects",
+    highlight: "The TailCache preprint is on Zenodo. I’m also building an assistant with persistent state.", tone: "yellow", doodle: "pencil",
     preview: { src: "/profile/current-projects-illustration.svg", alt: "Illustration of a latency chart beside an assistant conversation", caption: "Current projects · illustration" },
     paragraphs: [
-      "TailCache is a reproducible Java 21/JMH study comparing Caffeine and Chronicle Map. It looks at p50 through p99.9 latency and the trade-offs between heap pressure and off-heap access. The research is in progress.",
+      "TailCache is a reproducible Java 21/JMH study comparing Caffeine and Chronicle Map. It looks at p50 through p99.9 latency and the trade-offs between heap pressure and off-heap access. I plan to submit the study to a journal.",
       "A personal assistant project brings together asynchronous Python messaging, NVIDIA models, persistent state, Docker, and Prometheus/Grafana monitoring. It has run across more than 100 sessions with sub-two-second median response and no data loss during a 30-day continuous run.",
       "I keep returning to the same habit: make a useful thing, observe it honestly, and improve what the evidence reveals.",
     ],
     proof: [
+      { label: "Read the preprint", href: tailCachePublication.preprintUrl },
       { label: "Explore TailCache", href: "https://github.com/Enixes/TailCache" },
     ],
     evidenceLabel: "Assistant build · proprietary work",

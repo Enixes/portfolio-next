@@ -1,3 +1,4 @@
+import { TailCachePublication } from "@/components/TailCachePublication";
 import type { Metadata } from "next";
 import { siteUrl } from "@/lib/site-url";
 import { notFound } from "next/navigation";
@@ -48,6 +49,7 @@ export default async function TailCacheArticle({ params }: Props) {
           <span className="tc-label">TailCache · Part {index + 1} of {tailCacheSeries.length}</span>
           <h1>{note.title}</h1>
           <p className="tc-standfirst">{note.summary}</p>
+          <TailCachePublication />
           <p className="tc-byline">Asu Singh <span> / </span> Milestone · <time dateTime={note.date}>{milestoneDate(note.date)}</time></p>
         </header>
         <div className="tc-prose">{articles[note.slug]}</div>

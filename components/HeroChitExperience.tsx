@@ -1,5 +1,6 @@
 "use client";
 
+import { tailCachePublication } from "@/data/tailcache";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
@@ -24,7 +25,7 @@ const stories: readonly ChitStory[] = [
   { selector: ".failure-note", section: "work", label: "Systems / craft", title: "Java and Spring Boot", story: "Java concurrency, event-driven services, production debugging, and measurable improvements sit at the centre of my backend work." },
   { selector: ".partition-note", section: "work", label: "Systems / messaging", title: "Events and queues", story: "I work with asynchronous workflows, MQ-like and Kafka-like messaging, and the failure paths that make them reliable at scale." },
   { selector: ".observability-card", section: "work", label: "ION / Alazium", title: "From logs to an answer", story: "Parsing large production logs is only useful when it shortens the path to a decision. Alazium’s automated analysis reduced incident triage time by 30%." },
-  { selector: ".blog-note", section: "blog", label: "Field Notes / notebook", title: "The TailCache notebook", story: "I started with a shared Java cache. The question that stuck was when moving data off-heap actually helps the slowest requests." },
+  { selector: ".blog-note", section: "blog", label: "Field Notes / notebook", title: "The TailCache notebook", story: "I started with a shared Java cache. The resulting preprint is on Zenodo, and I plan to submit it to a journal.", proof: { label: "Read the preprint", href: tailCachePublication.preprintUrl } },
   { selector: ".blog-topic-one", section: "blog", label: "Field Notes / timing", title: "Two clocks", story: "A cache call can finish in microseconds while the request that made it waits milliseconds." },
   { selector: ".blog-topic-two", section: "blog", label: "Field Notes / locality", title: "Where the writes land", story: "At the same write rate, spreading updates across more keys reversed the response-time ranking." },
   { selector: ".life-note", section: "life", label: "Off the clock", title: "The human side of the map", story: "Football, books, anime, games, and side quests. The Life board holds the interests that keep curiosity moving outside production systems." },

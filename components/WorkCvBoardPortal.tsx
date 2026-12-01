@@ -1,5 +1,6 @@
 "use client";
 
+import { tailCachePublication, tailCacheStatus } from "@/data/tailcache";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
@@ -35,7 +36,7 @@ const productionCases: readonly CaseNote[] = [
 ];
 
 const projectCases: readonly CaseNote[] = [
-  { id: "tailcache", kicker: "Open project / research in progress", title: "TailCache", outcome: "A reproducible look at the price of p99 latency.", story: "A Java 21/JMH study comparing on-heap Caffeine and off-heap Chronicle Map under deterministic workloads. It examines p50 through p99.9 latency, heap pressure, and the costs behind each choice. The research is still in progress.", skills: ["Java 21", "JMH", "Caffeine", "Chronicle Map"], proof: { label: "Inspect TailCache", href: "https://github.com/Enixes/TailCache" }, tone: "blue" },
+  { id: "tailcache", kicker: tailCacheStatus, title: "TailCache", outcome: "A reproducible look at the price of p99 latency.", story: "A Java 21/JMH study comparing on-heap Caffeine and off-heap Chronicle Map under deterministic workloads. It examines p50 through p99.9 latency, heap pressure, and the costs behind each choice.", skills: ["Java 21", "JMH", "Caffeine", "Chronicle Map"], proof: { label: "Read the preprint", href: tailCachePublication.preprintUrl }, tone: "blue" },
   { id: "hsgo", kicker: "Open project / published research", title: "Hybrid Social Group Optimization", outcome: "A meta-heuristic studied for feature selection in chest X-ray classification.", story: "Developed an optimisation approach intended to escape local minima and maxima. In the published study, paired with a support vector classifier, it reported 99.65% accuracy on its study dataset. That is a study result, not a clinical claim.", skills: ["Python", "Optimisation", "Machine learning", "Computer vision"], proof: { label: "Inspect the public code", href: "https://github.com/Enixes/Hybrid-Social-Group-Optimization-algorithm" }, tone: "lilac" },
   { id: "mining", kicker: "Open project / HackBMU", title: "Illegal Mining Detector", outcome: "A computer-vision build placed Top 10 at the inaugural HackBMU.", story: "A rapid prototype for identifying illegal mining activity from visual data. Built for the inaugural HackBMU hackathon, where it placed in the Top 10.", skills: ["Computer vision", "Detection", "Rapid prototyping"], proof: { label: "Inspect the public code", href: "https://github.com/Enixes/Illegal-Mining-Detector" }, tone: "pink" },
 ];

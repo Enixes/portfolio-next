@@ -26,7 +26,7 @@ const casePreviews: Record<string, string> = {
   throughput: "20× trade throughput", cache: "50× supported workflows",
   recovery: "90% less downtime", alazium: "30% faster triage",
   database: "95% database uplift", ci: "40% faster CI",
-  holisol: "Holisol run sheet", tailcache: "TailCache study",
+  holisol: "Holisol run sheet", tailcache: "TailCache preprint",
   hsgo: "Published feature-selection research", mining: "Illegal Mining Detector",
 };
 

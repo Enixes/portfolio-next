@@ -1,3 +1,4 @@
+import { tailCacheStatus } from "@/data/tailcache";
 import { FieldNotesBoard } from "./FieldNotesBoard";
 import { BreezeController } from "@/components/BreezeController";
 import { BoardScrollController } from "@/components/BoardScrollController";
@@ -42,7 +43,7 @@ const sectionBoards = [
     marker: "blue",
     eyebrow: "Field Notes / TailCache",
     title: "The TailCache notebook",
-    summary: "Caffeine and Chronicle Map, from the shared-cache prototype to the two-host latency results.",
+    summary: tailCacheStatus,
     cards: [],
   },
   {
@@ -242,7 +243,7 @@ export function HeroPreview() {
 
               <p className="latency-ring">
                 p99
-                <strong>JMH study</strong>
+                <strong>Preprint</strong>
               </p>
 
               <article className="board-paper observability-card">

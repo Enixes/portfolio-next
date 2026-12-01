@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { FieldNotesBoard } from "@/components/FieldNotesBoard";
 
 const title = "Field Notes on Java Cache Performance";
-const description = "Asu Singh follows a question from a hackathon through six field notes on Java cache performance. See how Caffeine and Chronicle Map handle repeated reads, updates, and slow requests.";
+const description = "Six field notes trace TailCache from a shared-cache prototype to a Java tail-latency preprint on Zenodo. Journal submission is planned.";
 
 export const metadata: Metadata = {
   title, description, alternates: { canonical: "/field-notes" },
