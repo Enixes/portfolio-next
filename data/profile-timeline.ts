@@ -130,18 +130,34 @@ export const profileMilestones: ProfileMilestone[] = [
     paragraphs: [], proof: [{ label: "IONathon recognition", href: "https://lnkd.in/p/g48cHXEA" }],
   },
   {
-    id: "current", year: "Now", title: "TailCache preprint and a personal AI assistant", aside: "The next chapter is in pencil.", chapter: "Current projects",
-    highlight: "The TailCache preprint is on Zenodo. I’m also building an assistant with persistent state.", tone: "yellow", doodle: "pencil",
+    id: "tailcache-start", year: "2026", title: "Started TailCache", chapter: "Systems research",
+    aside: "When does moving a Java cache off-heap make the slowest requests faster?",
+    highlight: "I compared Caffeine and Chronicle Map on Java 21, measuring how long the same reads and writes took in each cache.",
+    tone: "blue", doodle: "graph",
+    paragraphs: [
+      "At IONathon, my team built an off-heap cache so several programs could share one copy of a record. I wanted to know when I’d still choose off-heap storage if only one program needed the data.",
+      "I built a repeatable benchmark and varied record size, memory pressure, and which keys received updates. I measured the slowest requests as well as the median to see when the choice of cache mattered.",
+    ],
+    proof: [
+      { label: "Read the first field note", href: "/field-notes/tailcache/one-copy-per-machine" },
+      { label: "Explore the benchmarks", href: "https://github.com/Enixes/TailCache" },
+    ],
+  },
+  {
+    id: "tailcache-preprint", compact: true, year: "26 Nov 2026", title: "TailCache preprint", chapter: "Systems research",
+    aside: "Published on Zenodo.", highlight: tailCachePublication.nextStep,
+    tone: "lilac", doodle: "pencil", paragraphs: [],
+    proof: [{ label: "Read the preprint", href: tailCachePublication.preprintUrl }],
+  },
+  {
+    id: "current", year: "Now", title: "Building a personal AI assistant", aside: "The next chapter is in pencil.", chapter: "Current projects",
+    highlight: "An assistant that remembers earlier conversations.", tone: "yellow", doodle: "pencil",
     preview: { src: "/profile/current-projects-illustration.svg", alt: "Illustration of a latency chart beside an assistant conversation", caption: "Current projects · illustration" },
     paragraphs: [
-      "TailCache is a reproducible Java 21/JMH study comparing Caffeine and Chronicle Map. It looks at p50 through p99.9 latency and the trade-offs between heap pressure and off-heap access. I plan to submit the study to a journal.",
       "A personal assistant project brings together asynchronous Python messaging, NVIDIA models, persistent state, Docker, and Prometheus/Grafana monitoring. It has run across more than 100 sessions with sub-two-second median response and no data loss during a 30-day continuous run.",
       "I keep returning to the same habit: make a useful thing, observe it honestly, and improve what the evidence reveals.",
     ],
-    proof: [
-      { label: "Read the preprint", href: tailCachePublication.preprintUrl },
-      { label: "Explore TailCache", href: "https://github.com/Enixes/TailCache" },
-    ],
+    proof: [],
     evidenceLabel: "Assistant build · proprietary work",
   },
 ];

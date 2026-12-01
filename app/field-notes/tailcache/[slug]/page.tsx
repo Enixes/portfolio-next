@@ -49,10 +49,10 @@ export default async function TailCacheArticle({ params }: Props) {
           <span className="tc-label">TailCache · Part {index + 1} of {tailCacheSeries.length}</span>
           <h1>{note.title}</h1>
           <p className="tc-standfirst">{note.summary}</p>
-          <TailCachePublication />
           <p className="tc-byline">Asu Singh <span> / </span> Milestone · <time dateTime={note.date}>{milestoneDate(note.date)}</time></p>
         </header>
         <div className="tc-prose">{articles[note.slug]}</div>
+        {!next && <TailCachePublication />}
         <aside className="tc-evidence"><h2>From the lab notebook</h2>{note.evidence.map(([label, source]) =>
           <a key={source} href={`https://github.com/Enixes/TailCache/blob/${source}`}>{label} ↗</a>)}</aside>
         <nav className="tc-turn" aria-label="Series navigation">

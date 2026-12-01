@@ -162,7 +162,9 @@
 .profile-timeline-row.row-7 { --trail-x: 54%; --chit-width: 43%; --chit-rotate: -2deg; justify-content: flex-end; }
 .profile-timeline-row.row-8 { --trail-x: 40%; --chit-width: 35%; --chit-rotate: 2.1deg; }
 .profile-timeline-row.row-9 { --trail-x: 55%; --chit-width: 36%; --chit-rotate: -1.6deg; justify-content: flex-end; }
-.profile-timeline-row.row-10 { --trail-x: 42%; --chit-width: 46%; --chit-rotate: 1.3deg; justify-content: flex-end; }
+.profile-timeline-row.row-10 { --trail-x: 60%; --chit-width: 46%; --chit-rotate: -.8deg; }
+.profile-timeline-row.row-11 { --trail-x: 50%; --chit-width: 33%; --chit-rotate: -1.6deg; justify-content: flex-end; }
+.profile-timeline-row.row-12 { --trail-x: 42%; --chit-width: 46%; --chit-rotate: 1.3deg; justify-content: flex-end; }
 .profile-timeline-row.is-compact { min-height: 200px; padding-bottom: 30px; }
 .profile-trail-anchor { position: absolute; top: 48px; left: var(--trail-x); width: 1px; height: 1px; pointer-events: none; }
 .profile-timeline-chit {
@@ -231,9 +233,9 @@
   top: 47px; right: -104px; overflow: visible;
   color: #416f91; pointer-events: none; transform: rotate(7deg);
 }
-.row-0 .profile-doodle, .row-10 .profile-doodle { color: #9c4d44; }
+.row-0 .profile-doodle, .row-12 .profile-doodle { color: #9c4d44; }
 .row-1 .profile-doodle { right: auto; left: -103px; color: #6e5794; transform: rotate(-9deg); }
-.row-2 .profile-doodle, .row-7 .profile-doodle, .row-10 .profile-doodle { right: auto; left: -103px; color: #477e65; transform: rotate(-6deg); }
+.row-2 .profile-doodle, .row-7 .profile-doodle, .row-12 .profile-doodle { right: auto; left: -103px; color: #477e65; transform: rotate(-6deg); }
 .profile-doodle path { stroke: currentColor; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; }
 .is-revealed .profile-doodle path { animation: profileDoodleDraw .95s ease-out .35s both; }
 .is-revealed .profile-doodle path:nth-child(2) { animation-delay: .58s; }
@@ -299,7 +301,8 @@
   .profile-timeline-row, .profile-timeline-row.row-0, .profile-timeline-row.row-1,
   .profile-timeline-row.row-2, .profile-timeline-row.row-3, .profile-timeline-row.row-4,
   .profile-timeline-row.row-5, .profile-timeline-row.row-6, .profile-timeline-row.row-7,
-  .profile-timeline-row.row-8, .profile-timeline-row.row-9, .profile-timeline-row.row-10 {
+  .profile-timeline-row.row-8, .profile-timeline-row.row-9, .profile-timeline-row.row-10,
+  .profile-timeline-row.row-11, .profile-timeline-row.row-12 {
     --trail-x: 19px; --chit-width: calc(100% - 55px);
     justify-content: flex-end; min-height: 0; padding: 11px 3px 36px 0;
   }
@@ -332,7 +335,8 @@
   .profile-timeline-row, .profile-timeline-row.row-0, .profile-timeline-row.row-1,
   .profile-timeline-row.row-2, .profile-timeline-row.row-3, .profile-timeline-row.row-4,
   .profile-timeline-row.row-5, .profile-timeline-row.row-6, .profile-timeline-row.row-7,
-  .profile-timeline-row.row-8, .profile-timeline-row.row-9, .profile-timeline-row.row-10 { --chit-width: calc(100% - 49px); }
+  .profile-timeline-row.row-8, .profile-timeline-row.row-9, .profile-timeline-row.row-10,
+  .profile-timeline-row.row-11, .profile-timeline-row.row-12 { --chit-width: calc(100% - 49px); }
   .profile-timeline-row.is-open .profile-timeline-chit { width: calc(100% - 47px); }
   .profile-chit-toggle { padding: 17px 12px 16px; }
   .profile-chit-toggle strong { font-size: 22px; }
