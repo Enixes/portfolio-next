@@ -1,13 +1,12 @@
 "use client";
 
 import { useEffect } from "react";
-import gsap from "gsap";
-import { BOARD_NAVIGATE_EVENT, PROFILE_INTERRUPT_EVENT, WORK_SKILL_INTERRUPT_EVENT, boardGeometry, boardSurface, readingDestination } from "./board-navigation";
+import { BOARD_NAVIGATE_EVENT, PROFILE_INTERRUPT_EVENT, WORK_SKILL_INTERRUPT_EVENT, boardSurface, readingDestination } from "./board-navigation";
 
 const styles = `
 /*
- * The outer story owns board-to-board motion. Each board keeps its own reading
- * viewport until its edge is reached by a fresh gesture.
+ * Each board keeps its own reading viewport. At either edge the browser
+ * passes scrolling to the document.
  */
 .work-cv-mounted {
   overflow: hidden !important;
@@ -21,30 +20,20 @@ const styles = `
   min-height: 0 !important;
   overflow-y: auto !important;
   overflow-x: hidden !important;
-  overscroll-behavior-y: contain !important;
   scroll-behavior: auto !important;
   scrollbar-gutter: stable;
-  touch-action: pan-x pinch-zoom;
   cursor: auto;
   -webkit-overflow-scrolling: touch;
-}
-.work-cv-mounted > .work-cv-board.is-dragging {
-  cursor: grabbing !important;
-  user-select: none !important;
-  -webkit-user-select: none !important;
 }
 .work-cv-mounted > .work-cv-board a,
 .work-cv-mounted > .work-cv-board button { cursor: pointer; }
 
 .life-live-board {
-  overscroll-behavior-y: contain !important;
-  touch-action: pan-x pinch-zoom;
   -webkit-overflow-scrolling: touch;
   scroll-behavior: auto !important;
   scrollbar-gutter: stable;
 }
 
-.blog-live-board { touch-action: pan-x pinch-zoom !important; }
 
 /* Content visibility must never depend on an observer/timeline firing. */
 .work-cv-mounted .work-cv-header > *,
@@ -98,84 +87,68 @@ export function BoardStoryAutoNavigator() {
     const story = document.querySelector<HTMLElement>("[data-board-story]");
     const panels = Array.from(story?.querySelectorAll<HTMLElement>("[data-board-panel]") ?? []);
     if (!story || !panels.length) return;
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let storyTop = 0;
-    let step = 1;
-    let lastWheelAt = -Infinity;
-    let internalTween: gsap.core.Tween | null = null;
-    let gesture: { startY: number; lastY: number; surface: HTMLElement | null;
-      top: boolean; bottom: boolean; pointerId?: number } | null = null;
-    const measure = () => {
-      const geometry = boardGeometry(story, panels.length);
-      storyTop = geometry.top;
-      step = geometry.step;
-    };
-    const sectionTop = (index: number) => storyTop + step * index;
-    const position = () => (window.scrollY - storyTop) / step;
-    const indexNow = () => Math.max(0, Math.min(panels.length - 1, Math.round(position())));
-    const busy = () => document.documentElement.dataset.boardNavigating === "true";
-    const surfaceFor = (index: number) => boardSurface(panels[index]);
-    const maximum = (surface: HTMLElement) => Math.max(0, surface.scrollHeight - surface.clientHeight);
-    const canMove = (surface: HTMLElement, direction: number) => direction > 0
-      ? surface.scrollTop < maximum(surface) - 3 : surface.scrollTop > 3;
-    const stopInternal = () => { internalTween?.kill(); internalTween = null; };
-    const navigate = (index: number) => {
-      stopInternal();
-      window.dispatchEvent(new CustomEvent(BOARD_NAVIGATE_EVENT, { detail: { index } }));
-    };
-    const relevant = () => {
-      // On tall mobile heroes, do not steal scrolling before the Contact chit.
-      const contact = document.querySelector<HTMLElement>(".preview-hero .board-zone-contact");
-      if (window.scrollY < storyTop && window.innerWidth <= 900 &&
-          contact && contact.getBoundingClientRect().bottom > window.innerHeight * .75) return false;
-      return window.scrollY <= sectionTop(panels.length - 1) + 16;
-    };
-    const route = (direction: number, fresh: boolean) => {
-      if (!direction || (!busy() && !relevant())) return false;
-      if (busy() || internalTween) return true;
-      if (window.scrollY < storyTop - 8) {
-        if (direction < 0) return false;
-        if (fresh) navigate(0);
-        return true;
-      }
-      const index = indexNow();
-      const surface = surfaceFor(index);
-      const atStop = Math.abs(window.scrollY - sectionTop(index)) < 8;
-      if (atStop && surface && canMove(surface, direction)) {
-        if (fresh) {
-          const destination = readingDestination(surface, direction);
-          if (reducedMotion.matches) surface.scrollTop = destination;
-          else internalTween = gsap.to(surface, { scrollTop: destination, duration: .58,
-            ease: "power2.inOut", onComplete: () => { internalTween = null; } });
-        }
-        return true;
-      }
-      if (direction < 0 && window.scrollY <= sectionTop(0) + 8) {
-        if (fresh) navigate(-1);
-        return true;
-      }
-      if (direction > 0 && window.scrollY >= sectionTop(panels.length - 1) - 8) return false;
-      const target = atStop ? index + direction :
-        direction > 0 ? Math.ceil(position()) : Math.floor(position());
-      if (fresh) navigate(Math.max(0, Math.min(panels.length - 1, target)));
-      return true;
-    };
-    const onWheel = (event: WheelEvent) => {
-      if (document.documentElement.dataset.zoomSection === "profile-board" ||
-          document.documentElement.dataset.boardDestination === "0") {
-        window.dispatchEvent(new Event(PROFILE_INTERRUPT_EVENT));
-      }
-      if (event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
-      if (document.documentElement.dataset.zoomSection === "work-board") {
+    const root = document.documentElement;
+    const activeIndex = () => panels.findIndex((panel) => panel.getAttribute("aria-hidden") === "false");
+    const interruptWork = () => {
+      if (root.dataset.zoomSection === "work-board") {
         window.dispatchEvent(new Event(WORK_SKILL_INTERRUPT_EVENT));
       }
-      const now = performance.now();
-      const fresh = now - lastWheelAt > 190;
-      lastWheelAt = now;
-      if (route(Math.sign(event.deltaY), fresh)) {
-        event.preventDefault();
-        event.stopImmediatePropagation();
-      }
+    };
+    const navigate = (index: number) => {
+      window.dispatchEvent(new CustomEvent(BOARD_NAVIGATE_EVENT, { detail: { index } }));
+    };
+    const stops = Array.from(story.querySelectorAll<HTMLElement>("[data-board-stop]"));
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let pendingStop: HTMLElement | null = null;
+    const clearPendingStop = () => { pendingStop = null; };
+
+    // A nested scroller can retain a wheel or touch sequence at its limit.
+    // Start the native camera scroll at that edge, leaving movement within
+    // the board (and within editable controls) entirely to the browser.
+    const handOff = (event: WheelEvent | TouchEvent, surface: HTMLElement, index: number, direction: number) => {
+      const next = index + direction;
+      const stop = next < 0 ? document.querySelector<HTMLElement>(".preview-hero") : stops[next];
+      if (!stop || !event.cancelable) return;
+      if (direction > 0 ? surface.scrollTop + surface.clientHeight < surface.scrollHeight - 1
+        : surface.scrollTop > 1) return;
+      // Only the boundary delta changes scroll containers. Letting that same
+      // delta also scroll the document would cancel the smooth handoff.
+      event.preventDefault();
+      if (pendingStop === stop) return;
+      pendingStop = stop;
+      stop.scrollIntoView({ block: next < 0 ? "end" : "start",
+        behavior: reducedMotion.matches ? "instant" : "smooth" });
+    };
+    const readingContext = (target: EventTarget | null) => {
+      if (!(target instanceof Element) || target.closest("textarea,select,[contenteditable=true]") ||
+          root.dataset.boardEntered !== "true" || root.dataset.boardNavigating === "true") return null;
+      const panel = target.closest<HTMLElement>("[data-board-panel][aria-hidden=false]");
+      const index = panel ? panels.indexOf(panel) : -1;
+      const surface = index >= 0 ? boardSurface(panels[index]) : null;
+      return surface?.contains(target) ? { surface, index } : null;
+    };
+    const onWheel = (event: WheelEvent) => {
+      if (!event.deltaY || event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+      interruptWork();
+      const context = readingContext(event.target);
+      if (context) handOff(event, context.surface, context.index, Math.sign(event.deltaY));
+    };
+    let touch: { x: number; y: number; surface: HTMLElement; index: number; top: boolean; bottom: boolean } | null = null;
+    const onTouchStart = (event: TouchEvent) => {
+      touch = null;
+      const context = readingContext(event.target);
+      if (event.touches.length !== 1 || !context) return;
+      const { surface } = context;
+      touch = { ...context, x: event.touches[0].clientX, y: event.touches[0].clientY,
+        top: surface.scrollTop <= 1, bottom: surface.scrollTop + surface.clientHeight >= surface.scrollHeight - 1 };
+    };
+    const onTouchMove = (event: TouchEvent) => {
+      if (!touch || event.touches.length !== 1) { touch = null; return; }
+      const delta = touch.y - event.touches[0].clientY;
+      if (Math.abs(delta) < 5) return;
+      if (Math.abs(delta) > Math.abs(touch.x - event.touches[0].clientX) &&
+          (delta > 0 ? touch.bottom : touch.top)) handOff(event, touch.surface, touch.index, Math.sign(delta));
+      touch = null;
     };
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
@@ -195,10 +168,9 @@ export function BoardStoryAutoNavigator() {
       }
       if (profileActive && (event.key === "Home" || event.key === "End") &&
           (!isInteractiveTarget(event.target) || profileControl)) {
-        const surface = surfaceFor(indexNow());
+        const surface = boardSurface(panels[0]);
         if (surface) {
-          stopInternal();
-          surface.scrollTop = event.key === "Home" ? 0 : maximum(surface);
+          surface.scrollTop = event.key === "Home" ? 0 : surface.scrollHeight;
           if (event.target instanceof Element && event.target.closest(".profile-chit-toggle")) {
             const chits = surface.querySelectorAll<HTMLElement>(".profile-chit-toggle");
             chits[event.key === "Home" ? 0 : chits.length - 1]?.focus({ preventScroll: true });
@@ -213,110 +185,69 @@ export function BoardStoryAutoNavigator() {
       const direction = event.key === "ArrowDown" || event.key === "PageDown" ? 1
         : event.key === "ArrowUp" || event.key === "PageUp" ? -1
         : event.key === " " ? event.shiftKey ? -1 : 1 : 0;
-      if (route(direction, !event.repeat)) { event.preventDefault(); event.stopImmediatePropagation(); }
+      if (!direction || root.dataset.boardEntered !== "true") return;
+      const index = activeIndex();
+      if (index < 0) return;
+      const surface = boardSurface(panels[index]);
+      if (surface && (direction > 0 ? surface.scrollTop + surface.clientHeight < surface.scrollHeight - 1
+        : surface.scrollTop > 1)) {
+        surface.scrollTop = readingDestination(surface, direction);
+      } else if (index + direction < panels.length) {
+        if (!event.repeat) navigate(index + direction);
+      } else return;
+      event.preventDefault();
     };
-    const beginGesture = (y: number, pointerId?: number) => {
-      if (!relevant() && !busy()) return false;
-      stopInternal();
-      // A hero/between-board swipe has no internal reading surface yet.
-      // Otherwise a tall Profile falsely marks that entry gesture as mid-page.
-      const surface = Math.abs(window.scrollY - sectionTop(indexNow())) < 8
-        ? surfaceFor(indexNow()) : null;
-      gesture = { startY: y, lastY: y, surface,
-        top: !surface || !canMove(surface, -1), bottom: !surface || !canMove(surface, 1), pointerId };
-      return true;
-    };
-    const moveGesture = (y: number) => {
-      if (!gesture) return false;
-      const delta = gesture.lastY - y;
-      gesture.lastY = y;
-      if (busy()) return true;
-      const direction = Math.sign(delta);
-      const surface = gesture.surface;
-      if (surface && canMove(surface, direction) &&
-          Math.abs(window.scrollY - sectionTop(indexNow())) < 8) {
-        surface.scrollTop = Math.max(0, Math.min(maximum(surface), surface.scrollTop + delta));
-        return true;
-      }
-      if (direction < 0 && window.scrollY < storyTop - 8) return false;
-      if (direction > 0 && window.scrollY >= sectionTop(panels.length - 1) - 8) return false;
-      return true;
-    };
-    const finishGesture = () => {
-      if (!gesture) return;
-      const { startY, lastY, top, bottom, surface, pointerId } = gesture;
-      gesture = null;
-      surface?.classList.remove("is-dragging");
-      if (surface && pointerId !== undefined && surface.hasPointerCapture?.(pointerId)) {
-        surface.releasePointerCapture(pointerId);
-      }
-      const distance = startY - lastY;
-      const direction = Math.sign(distance);
-      // Scrolling content to an edge never carries the same gesture into a new
-      // board. A fresh swipe at that edge enters the next spatial stop.
-      if (Math.abs(distance) >= 48 && (direction > 0 ? bottom : top)) route(direction, true);
-    };
-    const onTouchStart = (event: TouchEvent) => {
-      if (document.documentElement.dataset.zoomSection === "work-board") {
-        window.dispatchEvent(new Event(WORK_SKILL_INTERRUPT_EVENT));
-      }
-      gesture = null;
-      if (event.touches.length === 1) beginGesture(event.touches[0].clientY);
-    };
-    const onTouchMove = (event: TouchEvent) => {
-      if (event.touches.length === 1 && moveGesture(event.touches[0].clientY)) event.preventDefault();
-    };
-    const cancelGesture = () => { gesture?.surface?.classList.remove("is-dragging"); gesture = null; };
+
+    // Retain grab-to-read for mouse users. Touch and trackpad gestures belong
+    // to the browser, including momentum, reversal and scroll chaining.
+    let drag: { surface: HTMLElement; id: number; y: number; top: number; index: number } | null = null;
     const onPointerDown = (event: PointerEvent) => {
-      if (document.documentElement.dataset.zoomSection === "work-board") {
-        window.dispatchEvent(new Event(WORK_SKILL_INTERRUPT_EVENT));
-      }
-      if (event.pointerType === "touch" || event.button || isInteractiveTarget(event.target) || busy()) return;
-      const surface = surfaceFor(indexNow());
-      if (surface?.classList.contains("work-cv-board")) return;
-      if (!surface || !(event.target instanceof Node) || !surface.contains(event.target)) return;
-      if (beginGesture(event.clientY, event.pointerId)) {
-        surface.classList.add("is-dragging");
-        surface.setPointerCapture?.(event.pointerId);
-        event.preventDefault();
-      }
+      interruptWork();
+      const index = activeIndex();
+      if (event.pointerType !== "mouse" || event.button || isInteractiveTarget(event.target) ||
+          root.dataset.boardEntered !== "true" || index < 0) return;
+      const surface = boardSurface(panels[index]);
+      if (!surface || surface.classList.contains("work-cv-board") ||
+          !(event.target instanceof Element) || !surface.contains(event.target)) return;
+      // A press on the native scrollbar must remain a scrollbar drag.
+      if (event.clientX >= surface.getBoundingClientRect().left + surface.clientWidth) return;
+      drag = { surface, id: event.pointerId, y: event.clientY, top: surface.scrollTop, index };
+      surface.setPointerCapture(event.pointerId);
+      event.preventDefault();
     };
     const onPointerMove = (event: PointerEvent) => {
-      if (event.pointerType === "touch" || gesture?.pointerId !== event.pointerId) return;
-      if (moveGesture(event.clientY)) event.preventDefault();
+      if (drag?.id === event.pointerId) drag.surface.scrollTop = drag.top + drag.y - event.clientY;
     };
-    const onPointerUp = (event: PointerEvent) => {
-      if (gesture?.pointerId === event.pointerId) finishGesture();
+    const endDrag = (event: PointerEvent) => {
+      if (drag?.id !== event.pointerId) return;
+      const { surface, id, top, y, index } = drag;
+      drag = null;
+      if (surface.hasPointerCapture(id)) surface.releasePointerCapture(id);
+      const delta = y - event.clientY;
+      if (event.type !== "pointerup" || Math.abs(delta) < 48) return;
+      if (delta < 0 && top <= 1) navigate(index - 1);
+      if (delta > 0 && top >= surface.scrollHeight - surface.clientHeight - 1 &&
+          index + 1 < panels.length) navigate(index + 1);
     };
-    const onResize = () => { stopInternal(); cancelGesture(); measure(); };
-    measure();
-    window.addEventListener("wheel", onWheel, { passive: false, capture: true });
-    window.addEventListener("keydown", onKeyDown, { capture: true });
-    window.addEventListener("touchstart", onTouchStart, { passive: true, capture: true });
-    window.addEventListener("touchmove", onTouchMove, { passive: false, capture: true });
-    window.addEventListener("touchend", finishGesture, { passive: true, capture: true });
-    window.addEventListener("touchcancel", cancelGesture, { passive: true, capture: true });
-    window.addEventListener("pointerdown", onPointerDown, { capture: true });
-    window.addEventListener("pointermove", onPointerMove, { passive: false, capture: true });
-    window.addEventListener("pointerup", onPointerUp, { capture: true });
-    window.addEventListener("pointercancel", cancelGesture, { capture: true });
-    window.addEventListener(BOARD_NAVIGATE_EVENT, stopInternal);
-    window.addEventListener("resize", onResize);
+    window.addEventListener("scrollend", clearPendingStop);
+    story.addEventListener("wheel", onWheel, { passive: false });
+    story.addEventListener("touchstart", onTouchStart, { passive: true });
+    story.addEventListener("touchmove", onTouchMove, { passive: false });
+    window.addEventListener("keydown", onKeyDown, true);
+    window.addEventListener("pointerdown", onPointerDown);
+    window.addEventListener("pointermove", onPointerMove);
+    window.addEventListener("pointerup", endDrag);
+    window.addEventListener("pointercancel", endDrag);
     return () => {
-      window.removeEventListener("wheel", onWheel, true);
+      window.removeEventListener("scrollend", clearPendingStop);
+      story.removeEventListener("wheel", onWheel);
+      story.removeEventListener("touchstart", onTouchStart);
+      story.removeEventListener("touchmove", onTouchMove);
       window.removeEventListener("keydown", onKeyDown, true);
-      window.removeEventListener("touchstart", onTouchStart, true);
-      window.removeEventListener("touchmove", onTouchMove, true);
-      window.removeEventListener("touchend", finishGesture, true);
-      window.removeEventListener("touchcancel", cancelGesture, true);
-      window.removeEventListener("pointerdown", onPointerDown, true);
-      window.removeEventListener("pointermove", onPointerMove, true);
-      window.removeEventListener("pointerup", onPointerUp, true);
-      window.removeEventListener("pointercancel", cancelGesture, true);
-      window.removeEventListener(BOARD_NAVIGATE_EVENT, stopInternal);
-      window.removeEventListener("resize", onResize);
-      stopInternal();
-      cancelGesture();
+      window.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerup", endDrag);
+      window.removeEventListener("pointercancel", endDrag);
     };
   }, []);
   return <style dangerouslySetInnerHTML={{ __html: styles }} />;

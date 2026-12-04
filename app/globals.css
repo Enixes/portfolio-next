@@ -2080,7 +2080,6 @@ html[data-board-entered="true"] .preview-header.floating-header {
   overflow-y: auto !important;
   padding-top: 100px !important;
   padding-bottom: 36px !important;
-  overscroll-behavior-y: contain;
   scrollbar-color: #c5a772 transparent;
 }
 html[data-spatial-camera="true"] .scroll-board-panel.scroll-board-gold .story-board-surface {
