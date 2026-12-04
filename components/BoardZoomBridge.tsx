@@ -4,7 +4,7 @@ import { useEffect } from "react";
 
 const styles = `
 .board-scroll-story {
-  height: 780svh;
+  height: 500dvh;
 }
 
 .board-scroll-sticky {
@@ -252,7 +252,6 @@ const styles = `
 }
 
 @media (max-width: 760px) {
-  .board-scroll-story { height: 720svh; }
   .scroll-board-panel { padding-top: 64px !important; }
   .zoom-master-board { width: 96vw; }
   .board-story-progress {
@@ -263,7 +262,6 @@ const styles = `
   .story-board-surface {
     padding: 28px 18px 24px !important;
     overflow-y: auto;
-    overscroll-behavior: contain;
   }
   .story-board-header { width: 92% !important; }
   .story-board-header > span { font-size: 15px !important; }

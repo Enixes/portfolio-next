@@ -11,7 +11,7 @@
   background-size: 8px 8px;
   background-color: #f3efe3;
 }
-.tc-board { height: 100%; min-width: 0; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: 44px clamp(18px, 5vw, 78px) 34px; }
+.tc-board { height: 100%; min-width: 0; overflow: auto; scrollbar-width: thin; padding: 44px clamp(18px, 5vw, 78px) 34px; }
 .tc-index { max-width: 1190px; margin: 0 auto; }
 .tc-masthead, .tc-reader-nav { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-bottom: 2px solid var(--tc-ink); }
 .tc-masthead { margin-bottom: 30px; padding: 0 0 12px; }

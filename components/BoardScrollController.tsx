@@ -9,8 +9,7 @@ const zoomTargetSelectors = [
   ".board-zone-life", ".board-zone-contact",
 ] as const;
 
-/** The sole owner of window-scroll animations. Gestures request destinations;
- * the spatial camera only renders the resulting position. */
+/** Animate explicit navigation. Manual scrolling uses the native viewport. */
 export function BoardScrollController() {
   useEffect(() => {
     const story = document.querySelector<HTMLElement>("[data-board-story]");
@@ -62,8 +61,11 @@ export function BoardScrollController() {
       const inside = window.scrollY >= storyTop - 1;
       const index = currentIndex();
       const activeId = sectionIds[index];
-      root.dataset.boardEntered = String(inside || Boolean(overlay));
-      root.dataset.zoomSection = inside ? activeId : "";
+      const entered = String(inside || Boolean(overlay));
+      const section = inside ? activeId : "";
+      if (root.dataset.boardEntered === entered && root.dataset.zoomSection === section) return;
+      root.dataset.boardEntered = entered;
+      root.dataset.zoomSection = section;
       dots.forEach((dot, i) => dot.classList.toggle("is-active", i === index));
       links.forEach((link) => {
         const active = inside && link.hash === "#" + activeId;
@@ -71,8 +73,6 @@ export function BoardScrollController() {
         if (active) link.setAttribute("aria-current", "location");
         else link.removeAttribute("aria-current");
       });
-      // Commit hashes only when navigation finishes. A queued scroll frame can
-      // run after Back changes the URL but before popstate restores its board.
       lastIndex = index;
     }
     const handleScroll = () => {
@@ -85,6 +85,26 @@ export function BoardScrollController() {
       overlay = null;
       delete root.dataset.boardNavigating;
       delete root.dataset.boardDestination;
+    };
+
+    const onManualInput = () => {
+      if (root.dataset.introComplete !== "true") completeIntro();
+      if (tween) {
+        clearNavigation();
+        handleScroll();
+      }
+    };
+    const onWheel = (event: WheelEvent) => {
+      if (!event.ctrlKey && Math.abs(event.deltaY) > Math.abs(event.deltaX)) onManualInput();
+    };
+    const onSettled = () => {
+      if (tween) return;
+      const index = currentIndex();
+      const atBoard = Math.abs(window.scrollY - sectionTop(index)) <= 2;
+      if (!atBoard && window.scrollY >= storyTop - 1) return;
+      const hash = atBoard ? "#" + sectionIds[index] : "#top";
+      if (atBoard && index === 0) profileVisited = true;
+      if (window.location.hash !== hash) window.history.replaceState(window.history.state, "", hash);
     };
 
     const navigate = (options: BoardNavigation) => {
@@ -224,6 +244,9 @@ export function BoardScrollController() {
     });
     document.addEventListener("click", onClick);
     window.addEventListener(BOARD_NAVIGATE_EVENT, onRequest);
+    window.addEventListener("wheel", onWheel, { passive: true, capture: true });
+    window.addEventListener("touchmove", onManualInput, { passive: true, capture: true });
+    window.addEventListener("scrollend", onSettled);
     window.addEventListener("scroll", handleScroll, { passive: true });
     window.addEventListener("popstate", onHistory);
     window.addEventListener("hashchange", onHistory);
@@ -236,6 +259,9 @@ export function BoardScrollController() {
       window.cancelAnimationFrame(initialFrame);
       document.removeEventListener("click", onClick);
       window.removeEventListener(BOARD_NAVIGATE_EVENT, onRequest);
+      window.removeEventListener("wheel", onWheel, true);
+      window.removeEventListener("touchmove", onManualInput, true);
+      window.removeEventListener("scrollend", onSettled);
       window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("popstate", onHistory);
       window.removeEventListener("hashchange", onHistory);

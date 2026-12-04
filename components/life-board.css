@@ -12,8 +12,7 @@
   height: 100%;
   overflow: auto;
   overflow-x: hidden;
-  overscroll-behavior-y: contain;
-  touch-action: pan-x pinch-zoom;
+  touch-action: pan-y pinch-zoom;
   -webkit-overflow-scrolling: touch;
   scroll-behavior: auto;
   scrollbar-gutter: stable;

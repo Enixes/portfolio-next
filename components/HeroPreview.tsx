@@ -415,7 +415,7 @@ export function HeroPreview() {
             key={`${section.id}-stop`}
             className="board-story-stop"
             data-board-stop
-            style={{ top: `calc((100% - 100svh) * ${index / (sectionBoards.length - 1)})` }}
+            style={{ top: `calc((100% - 100dvh) * ${index / (sectionBoards.length - 1)})` }}
             aria-hidden="true"
           />
         ))}

@@ -10,7 +10,6 @@
   padding: 0 !important;
   overflow-y: auto !important;
   overflow-x: hidden !important;
-  overscroll-behavior-y: contain;
   scroll-behavior: auto !important;
   scrollbar-gutter: stable;
   touch-action: pan-y;

@@ -8,9 +8,14 @@ const clamp = (n: number, min = 0, max = 1) => Math.max(min, Math.min(max, n));
 const styles = `
 html[data-spatial-camera="true"] .board-scroll-story,
 html[data-spatial-camera="true"] .board-scroll-sticky { background: #fff !important; }
+/* Only the document settles on a camera stop. Each board remains a normal
+   scroll container, so short strokes and inertial scrolling work within it. */
+html[data-spatial-camera="true"]:not([data-board-navigating]) { scroll-snap-type: y mandatory; }
+html[data-spatial-camera="true"] .preview-hero,
+html[data-spatial-camera="true"] [data-board-stop] { scroll-snap-align: start; scroll-snap-stop: always; }
 html[data-spatial-camera="true"] .board-scroll-story { padding: 0; }
 html[data-spatial-camera="true"] .board-scroll-sticky {
-  position: sticky; top: 0; height: 100svh; overflow: hidden;
+  position: sticky; top: 0; height: 100dvh; overflow: hidden;
 }
 html[data-spatial-camera="true"] .board-scroll-sticky::after,
 html[data-spatial-camera="true"] .board-story-room,
@@ -55,7 +60,7 @@ html[data-spatial-camera="true"] .board-story-progress {
 html[data-spatial-camera="true"] .profile-live-mounted,
 html[data-spatial-camera="true"] .scroll-board-gold .story-board-surface {
   overflow-y: auto;
-  overscroll-behavior-y: contain; touch-action: pan-x pinch-zoom;
+  touch-action: pan-y pinch-zoom;
 }
 /* The board itself reaches the viewport edge; only the centered nav island sits above it. */
 html[data-spatial-camera="true"] .scroll-board-panel { padding-top: 0 !important; }
