@@ -1,1 +1,1 @@
-export const siteUrl = "https://enixes.vercel.app";
+export const siteUrl = "https://enixes.dev";

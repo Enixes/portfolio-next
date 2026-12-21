@@ -84,7 +84,7 @@ test("each linked TailCache milestone renders an article at its own URL", async 
     assert.match(html, /href="\/field-notes"/);
     const schema = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
     assert.equal(schema["@type"], "BlogPosting");
-    assert.equal(schema.mainEntityOfPage, new URL(path, "https://enixes.vercel.app").href);
+    assert.equal(schema.mainEntityOfPage, new URL(path, "https://enixes.dev").href);
   }
   assert.equal((await render("/field-notes/tailcache/missing-note")).status, 404);
 });
