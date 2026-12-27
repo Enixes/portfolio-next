@@ -19,9 +19,7 @@ test("renders the afternoon board, contact channels, and section routes", async 
   assert.match(html, /An afternoon at the board/);
   assert.match(html, /room\/afternoon-studio\.webp/);
   assert.doesNotMatch(html, /war-room-silhouettes-hires\.png|war-room-environment-anime\.jpg|Systems war room/);
-  assert.match(html, /Click once/);
-  assert.match(html, /Double click/);
-  assert.match(html, /Explore board/);
+  assert.doesNotMatch(html, /hero-interaction-guide|Click once|Double click|Explore board/);
   assert.match(html, /TailCache articles/);
   assert.doesNotMatch(html, /Field Notes · WIP/);
   for (const id of ["profile-board", "work-board", "blog-board", "life-board", "contact-board"]) {

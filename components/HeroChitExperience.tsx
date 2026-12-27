@@ -50,7 +50,6 @@ export function HeroChitExperience() {
   useEffect(() => {
     const board = document.querySelector<HTMLElement>(".evidence-board");
     if (!board) return;
-    const guide = document.querySelector<HTMLElement>(".hero-interaction-guide");
     const bindings = stories.flatMap((story) => Array.from(board.querySelectorAll<HTMLElement>(story.selector)).map((node) => ({ story, node })));
     const cleanups = bindings.map(({ story, node }) => {
       node.classList.add("hero-chit");
@@ -58,8 +57,8 @@ export function HeroChitExperience() {
       node.setAttribute("role", "button");
       node.setAttribute("aria-label", `Unfold ${story.title}; double click to open ${story.section} board`);
       const zone = board.querySelector<HTMLElement>(`.board-zone-${story.section}`);
-      const highlight = () => { zone?.classList.add("is-chit-active"); guide?.classList.add("is-chit-near"); };
-      const unhighlight = () => { zone?.classList.remove("is-chit-active"); guide?.classList.remove("is-chit-near"); };
+      const highlight = () => zone?.classList.add("is-chit-active");
+      const unhighlight = () => zone?.classList.remove("is-chit-active");
 
       const open = () => { trigger.current = node; setActive(story); };
       const click = (event: MouseEvent) => {
@@ -72,12 +71,10 @@ export function HeroChitExperience() {
         else {
           node.classList.add("is-primed");
           primed.current = node;
-          guide?.classList.add("is-primed");
           timer.current = window.setTimeout(() => {
             timer.current = null;
             node.classList.remove("is-primed");
             primed.current = null;
-            guide?.classList.remove("is-primed");
             open();
           }, 450);
         }
@@ -90,7 +87,6 @@ export function HeroChitExperience() {
         timer.current = null;
         primed.current?.classList.remove("is-primed");
         primed.current = null;
-        guide?.classList.remove("is-primed");
         unhighlight();
         setActive(null);
         dive(story.section);

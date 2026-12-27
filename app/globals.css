@@ -2449,19 +2449,10 @@ html[data-zoom-section="contact-board"] .contact-sketch-dot { animation: contact
 .studio-intro-scene { position:absolute;z-index:2;inset:0;width:100%;height:100%;object-fit:cover;animation:studioSceneOut 3.35s cubic-bezier(.2,.72,.26,1) both; }
 @keyframes studioSceneOut { 0%,55% { opacity:1;transform:scale(1); } 100% { opacity:0;transform:scale(1.07); } }
 .room-atmosphere { opacity:.93; }
-.preview-hero { padding-bottom:128px; }
 .preview-hero::before { background:radial-gradient(ellipse at 48% 48%,transparent 48%,rgba(97,70,38,.08) 85%),linear-gradient(180deg,rgba(255,242,213,.04),transparent 25% 80%,rgba(91,73,52,.1)); }
 .evidence-board-frame { box-shadow:0 35px 72px rgba(76,62,40,.27),inset 0 0 0 1px rgba(255,255,255,.62); }
 .evidence-board::after { content:"";position:absolute;z-index:2;inset:0;pointer-events:none;background:radial-gradient(ellipse 13% 25% at 6% 18%,rgba(75,89,63,.08),transparent 90%),radial-gradient(ellipse 16% 8% at 73% 8%,rgba(89,109,69,.07),transparent 95%),linear-gradient(110deg,transparent 12%,rgba(150,110,56,.035) 18%,transparent 28%);transform-origin:top left;animation:studioBoardShadow 14s ease-in-out infinite alternate; }
 @keyframes studioBoardShadow { to { transform:translate(2%,1%) rotate(.7deg);opacity:.66; } }
-.hero-interaction-guide { position:absolute;z-index:4;right:max(25px,calc((100vw - 1300px)/2 + 20px));bottom:13px;display:flex;align-items:center;gap:7px;max-width:300px;min-height:65px;padding:5px 8px;color:#504838;background:rgba(255,249,230,.85);border:1px dashed #9b886d;border-radius:3px;box-shadow:2px 3px 8px #44382417;transform:rotate(-1.8deg);pointer-events:none; }
-.hero-interaction-guide svg { width:99px;height:51px;overflow:visible;fill:none;stroke:#a34f3c;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round; }
-.hero-interaction-guide svg path,.hero-interaction-guide svg circle { stroke-dasharray:240;stroke-dashoffset:240;animation:guideInk 1.4s ease-out 3.4s forwards; }
-.hero-interaction-guide svg circle { stroke-dasharray:40;stroke-dashoffset:40;animation-delay:4.2s; }
-@keyframes guideInk { to { stroke-dashoffset:0; } }
-.hero-interaction-guide span { font:700 10px/1.55 var(--mono);white-space:nowrap; }
-.hero-interaction-guide b { color:#99443b; }
-.hero-interaction-guide .guide-touch { display:none; }
 .evidence-board .hero-chit { z-index:17;cursor:pointer;outline-offset:5px; }
 .evidence-board .hero-chit:focus-visible { outline:3px dashed #8e483f; }
 .evidence-board .hero-chit:hover { box-shadow:5px 9px 16px rgba(48,43,35,.23); }
@@ -2480,19 +2471,12 @@ html[data-zoom-section="contact-board"] .contact-sketch-dot { animation: contact
 .hero-detail-actions a:focus-visible,.hero-detail-close:focus-visible { outline:3px solid #2c7da6;outline-offset:3px; }
 .hero-detail-scribble { display:block;margin-top:26px;color:#658364;font:800 19px/1 var(--hand);transform:rotate(-2deg); }
 @keyframes heroPaperUnfold { from { opacity:.35;transform:perspective(800px) rotateX(-24deg) translateY(-18px) scale(.94); } to { opacity:1;transform:none; } }
-@media(max-width:900px){ .room-atmosphere { opacity:.82; }.hero-interaction-guide { right:22px; }.preview-hero { padding-bottom:118px; } }
-@media(max-width:760px){ .hero-interaction-guide .guide-desktop { display:none; }.hero-interaction-guide .guide-touch { display:block; }.hero-interaction-guide { right:50%;bottom:12px;transform:translateX(50%) rotate(-1.8deg); }.hero-interaction-guide svg { width:85px; }.preview-hero { padding-bottom:110px; } }
-@media(max-width:390px){ .hero-interaction-guide { max-width:calc(100% - 24px); }.hero-interaction-guide span { font-size:9px; }.hero-interaction-guide svg { width:68px; }.hero-chit-detail { padding:27px 20px; } }
-@media(prefers-reduced-motion:reduce){ .studio-intro-scene,.evidence-board::after,.hero-interaction-guide svg path,.hero-interaction-guide svg circle,.hero-chit-detail { animation:none!important; }.hero-interaction-guide svg path,.hero-interaction-guide svg circle { stroke-dashoffset:0; } }
+@media(max-width:900px){ .room-atmosphere { opacity:.82; } }
+@media(max-width:390px){ .hero-chit-detail { padding:27px 20px; } }
+@media(prefers-reduced-motion:reduce){ .studio-intro-scene,.evidence-board::after,.hero-chit-detail { animation:none!important; } }
 
-/* Reserve the room margin for the interaction legend, visible on arrival. */
-.hero-interaction-guide { top:11px;bottom:auto;right:auto;left:22px; }
-@media(max-width:900px){
-  .preview-hero { padding-top:146px; }
-  .hero-interaction-guide { top:76px;left:50%;right:auto;bottom:auto;transform:translateX(-50%) rotate(-1.8deg); }
-}
-@media(max-width:760px){ .hero-interaction-guide { top:78px; } }
-@media(pointer:coarse){ .hero-interaction-guide .guide-desktop { display:none; }.hero-interaction-guide .guide-touch { display:block; } }
+/* Leave enough space for the floating navigation and hanging chime. */
+@media(max-width:1350px){ .preview-hero { padding-top:146px; } }
 @media(max-width:760px){ .observability-card { display:none!important; } }
 
 /* The room ends at the board: camera travel stays on clean white paper. */
@@ -2500,18 +2484,12 @@ html,body,.portfolio-preview,.board-scroll-story,.board-scroll-sticky { backgrou
 .board-scroll-sticky::after { background:none; }
 .board-story-room { opacity:0; }
 
-/* Navigation chime, guide feedback, and section hand-off marks. */
-.hero-interaction-guide { top:auto;bottom:21px;left:22px;right:auto;transition:border-color .2s,box-shadow .2s,transform .2s; }
-.hero-interaction-guide.is-chit-near { border-color:#a34f3c;box-shadow:3px 5px 12px #653f2b36;transform:rotate(.3deg) translateY(-2px); }
-.hero-interaction-guide.is-primed { background:#fff0ce; }
-.hero-interaction-guide.is-primed b:last-of-type { color:#c33528; }
+/* Chit feedback and section hand-off marks. */
 .evidence-board .hero-chit.is-primed { outline:3px solid #a34f3c;outline-offset:5px;box-shadow:0 0 0 7px #a34f3c23,5px 9px 16px #302b233b; }
 .board-zone.is-chit-active::before,.board-zone.is-chit-active::after { opacity:.85; }
 .board-zone.is-chit-active::before { transform:rotate(24deg) scaleX(1); }
 .board-zone.is-chit-active::after { transform:rotate(-2.4deg) scale(1); }
 .board-zone.is-chit-active .zone-mark path { animation:none;opacity:.92;stroke-dashoffset:0; }
-@media(max-width:900px) { .hero-interaction-guide { top:auto;bottom:23px;left:50%;transform:translateX(-50%) rotate(-1.8deg); } .hero-interaction-guide.is-chit-near { transform:translateX(-50%) rotate(.3deg) translateY(-2px); } }
-@media(max-width:760px) { .hero-interaction-guide { top:auto;bottom:18px; } }
 .brand-sticker { display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;width:43px;height:43px;padding:5px;border:1px solid #d6d9d5;border-radius:8px;background:#fff;box-shadow:2px 3px 4px #2b2a2921; }
 .brand-sticker img { display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain; }
 .hero-brand-stickers { position:absolute;right:4px;top:50%;display:flex;flex-direction:column;gap:2px;transform:translateY(-50%); }
@@ -2539,16 +2517,6 @@ html,body,.portfolio-preview,.board-scroll-story,.board-scroll-sticky { backgrou
 @media(max-width:760px) { .contact-channel-scene { padding-right:76px; }.contact-channel-scene > .contact-channel-character { right:0;width:67px; }.board-end-cue { justify-content:flex-start;padding-right:5px; }.board-end-cue svg { width:75px; } }
 @media(max-width:390px) { .contact-channel-scene { padding-right:65px;padding-left:7px; }.contact-channel-scene > .contact-channel-character { width:56px;right:0; }.contact-channel-chit { grid-template-columns:minmax(0,1fr) 35px; }.contact-brand-sticker { width:33px;height:33px;padding:4px; }.contact-channel-scene .contact-scene-note { max-width:calc(100% - 65px); }.board-end-cue { gap:7px; }.board-end-cue > span { font-size:14px; }.board-end-cue a { font-size:10px; } }
 @media(prefers-reduced-motion:reduce) { .contact-channel-scene:is(:hover,:focus-within) .contact-character-flap,.contact-channel-scene:is(:hover,:focus-within) .contact-character-link,.contact-channel-scene:is(:hover,:focus-within) .contact-character-paw,.contact-channel-scene:is(:hover,:focus-within) .contact-character-tail,.contact-channel-scene:is(:hover,:focus-within) .contact-character-commit { transform:none; } .board-end-cue a { transition:none; } }
-/* Keep the interaction legend in the clear strip beside the dock. */
-.hero-interaction-guide { top:16px;bottom:auto;left:22px; }
-.hero-interaction-guide .guide-hover { display:none; }
-.hero-interaction-guide.is-chit-near .guide-desktop { display:none; }
-.hero-interaction-guide.is-chit-near .guide-hover { display:block; }
-@media(min-width:901px) and (max-width:1350px) { .preview-hero { padding-top:146px; }.hero-interaction-guide { top:76px; } }
-@media(max-width:900px) { .hero-interaction-guide { top:76px;bottom:auto; }.hero-interaction-guide .guide-hover { display:none!important; } }
-@media(max-width:760px) { .hero-interaction-guide { top:78px; } }
-@media(max-width:900px) { .hero-interaction-guide { left:50%;top:72px; } }
-@media(max-width:760px) { .hero-interaction-guide { top:72px; } }
 @media(min-width:761px) and (max-width:900px) { .evidence-board .board-index { top:9px; } }
 
 /* A clear glass furin hangs from the résumé field file, without a dock gutter. */
@@ -2623,7 +2591,6 @@ html,body,.portfolio-preview,.board-scroll-story,.board-scroll-sticky { backgrou
   .preview-hero .room-window-prop { left: 12px; top: 65px; width: 26px; }
   .furin-button { right: -3px; width: 38px; height: 87px; }
   .scroll-board-gold .story-board-surface { padding-top: 124px !important; }
-  .hero-interaction-guide { top: 88px; left: calc(50% - 28px); }
   .preview-hero { padding-top: 158px; }
 }
 @media (max-width: 390px) {
@@ -2633,10 +2600,7 @@ html,body,.portfolio-preview,.board-scroll-story,.board-scroll-sticky { backgrou
   .dock-map-trigger small, .dock-resume-compact .resume-caption-detail, .dock-resume-compact .resume-caption small { display: none; }
   .dock-resume-compact .resume-seal { width: 22px; height: 22px; flex-basis: 22px; }
   .furin-button { right: -4px; width: 36px; height: 83px; }
-  .hero-interaction-guide { top: 104px; }
-  .preview-hero { padding-top: 178px; }
 }
-@media (max-width: 340px) { .hero-interaction-guide { left: calc(50% - 28px); } }
 @media (max-width: 340px) { .preview-hero .room-window-prop { left: 2px; width: 19px; } }
 @media (prefers-reduced-motion: reduce) {
   .furin-button svg, .furin-button .furin-tail, .furin-button .furin-clapper, .room-breeze-scene * { animation: none !important; transition: none !important; }
