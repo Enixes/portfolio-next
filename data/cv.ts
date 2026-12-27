@@ -155,6 +155,21 @@ export const cv = {
       ],
     },
   ] satisfies SkillGroup[],
+  academicSkills: [
+    { category: "Languages", items: ["Java", "Python", "C#", "JavaScript", "SQL"] },
+    {
+      category: "Systems and data",
+      items: ["Multithreading", "Asynchronous messaging", "Performance tuning", "Oracle", "PL/SQL", "PostgreSQL", "NumPy", "pandas"],
+    },
+    {
+      category: "Frameworks and tools",
+      items: ["Spring Boot", "Hibernate", "Django", ".NET", "JMH", "Gradle", "Docker", "AWS", "Unix", "JUnit", "Mockito", "CI/CD", "Prometheus", "Grafana"],
+    },
+    {
+      category: "AI and research",
+      items: ["Machine learning", "Computer vision", "Metaheuristic optimization", "LLM agents", "Prompt engineering", "Empirical evaluation"],
+    },
+  ] satisfies SkillGroup[],
   publication: {
     title: "COVID-19 Infection Detection from Chest X-Ray Images",
     publisher: "Springer",
@@ -165,12 +180,36 @@ export const cv = {
   education: {
     degree: "Bachelor of Technology",
     institution: "Maharaja Agrasen Institute of Technology, Delhi",
-    result: "CGPA: 8.3",
+    result: "CGPA: 8.25/10",
   },
   recognition: [
-    "Top 0.1% performer at ION Trading.",
-    "Inspire program fellow: Awarded for outstanding academics in Xth standard.",
-    "Top 10, inaugural HackBMU Hackathon, for developing an Illegal Mining Detector.",
-    "99.9 percentile in JEE Advanced.",
+    {
+      title: "IONathon XTP 1.0 · Winner, 2026",
+      detail: "Won for developing an off-heap persistent cache for XTP.",
+    },
+    {
+      title: "ION Group · Annual performance reviews",
+      detail: "Ranked in the top three in every annual review.",
+    },
+    {
+      title: "ION Football League · Player of the Tournament, 2025",
+      detail: "Received the award in the league’s inaugural season.",
+    },
+    {
+      title: "HackBMU · Top 10, 2019",
+      detail: "Built an illegal mining detector for the inaugural hackathon.",
+    },
+    {
+      title: "JEE Advanced · 2016",
+      detail: "Cleared the Joint Entrance Examination (Advanced).",
+    },
+    {
+      title: "DST INSPIRE Programme Award · 2013",
+      detail: "Received ₹10,000 from the Government of India for placing in the top 1% nationally in Class X. Attended the INSPIRE science camp at Kirori Mal College, University of Delhi, on 21–25 December.",
+    },
+    {
+      title: "Kendriya Vidyalaya Sangathan · Certificate of Merit, 2012–13",
+      detail: "Earned A1 grades in every subject and a 10/10 CGPA in the 2013 CBSE Class X examination.",
+    },
   ],
 } as const;

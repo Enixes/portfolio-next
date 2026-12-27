@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { cv } from "@/data/cv";
 import { FurinChime } from "@/components/FurinChime";
@@ -91,7 +92,7 @@ export function FloatingNavigation() {
     <header className="preview-header floating-header" aria-label="Primary navigation">
       <div className="floating-dock" ref={shellRef}>
         <a className="preview-brand dock-brand" href="#top" aria-label="Asu Singh, home">
-          <span aria-hidden="true" /> ASU <span className="dock-brand-slash">/</span> SYSTEMS
+          <Image src="/chime.svg" alt="" width={32} height={32} /> ASU <span className="dock-brand-slash">/</span> SYSTEMS
         </a>
         <nav className="dock-links" aria-label="Boards" ref={linksRef}>
           <span className="dock-marker" style={{ transform: `translateX(${marker.x}px) rotate(-2deg)`, width: marker.width }} aria-hidden="true">
@@ -112,7 +113,7 @@ export function FloatingNavigation() {
           <div className="dock-mobile-controls">
             <button ref={triggerRef} className="dock-map-trigger" type="button" aria-expanded={open} aria-controls="dock-paper-map"
               onClick={() => setOpen((value) => !value)}>
-              <span className="dock-map-glyph" aria-hidden="true">✳</span>
+              <Image src="/chime.svg" alt="" width={28} height={28} />
               <span>Map <small>/ {activeLabel}</small></span>
               <span aria-hidden="true">{open ? "−" : "+"}</span>
             </button>

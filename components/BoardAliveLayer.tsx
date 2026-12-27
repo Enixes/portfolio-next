@@ -19,10 +19,6 @@ const boardSpecs = [
 ] as const;
 
 const styles = `
-.story-board-surface {
-  --marker: "Marker Felt", "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
-}
-
 /* Marker-written hierarchy: explanatory copy remains mono/readable. Anything that
    feels physically written on the board gets thicker felt-marker character. */
 .story-board-header h2,

@@ -21,8 +21,11 @@ export const metadata: Metadata = {
   authors: [{ name: "Asu Singh" }],
   creator: "Asu Singh",
   icons: {
-    icon: "/favicon.png",
-    shortcut: "/favicon.png",
+    icon: [
+      { url: "/favicon.png?v=chime", sizes: "64x64", type: "image/png" },
+      { url: "/chime.svg", sizes: "any", type: "image/svg+xml" },
+    ],
+    shortcut: "/favicon.png?v=chime",
   },
   openGraph: {
     type: "website",

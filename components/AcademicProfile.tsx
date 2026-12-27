@@ -10,9 +10,12 @@ import "./academic-profile.css";
 export function AcademicProfile() {
   return (
     <div className="academic-profile">
-      <div className="academic-sheet">
+      <div className="academic-sheet" id="profile-top">
         <div className="academic-nav">
-          <Link href="/">← Portfolio</Link>
+          <Link href="/" aria-label="Back to portfolio">
+            <Image src="/chime.svg" alt="" width={36} height={36} />
+            <span>← Portfolio</span>
+          </Link>
           <ProfileSwitch current="academic" />
         </div>
         <header>
@@ -21,8 +24,9 @@ export function AcademicProfile() {
               sizes="(max-width: 740px) 95px, 176px" loading="eager" />
           </figure>
           <div>
+            <span className="academic-meta">Case board / 00 · Academic profile</span>
             <h1>{cv.name}</h1>
-            <p>I build trading systems at ION Group. My independent research asks how Java caches can keep the slowest requests fast as workloads change.</p>
+            <p>I’m a senior software engineer at ION Group. I’ve spent six years building trading systems. My research spans Java cache performance and machine learning for medical imaging.</p>
             <address className="academic-links">
               <a href={`mailto:${cv.email}`}>Email</a>
               <a href={cv.resumeUrl}>Résumé</a>
@@ -32,7 +36,14 @@ export function AcademicProfile() {
             </address>
           </div>
         </header>
-        <div className="academic-spread">
+        <nav aria-label="Academic sections" className="academic-index">
+          <a href="#research">Research</a>
+          <a href="#experience">Education &amp; experience</a>
+          <a href="#awards">Awards</a>
+          <a href="#skills">Skills</a>
+          <a href="#activities">Activities</a>
+        </nav>
+        <div className="academic-spread" id="research">
           <aside>
             <h2>Current research question</h2>
             <p>When write patterns change, can a Java cache move entries on or off the heap fast enough to meet its latency target?</p>
@@ -44,7 +55,7 @@ export function AcademicProfile() {
             <article>
               <div className="academic-meta">2026 · Preprint · {tailCachePublication.nextStep}</div>
               <h3><a href={tailCachePublication.preprintUrl}>TailCache: When does off-heap caching improve Java tail latency?</a></h3>
-              <p>At the same write rate, changing which keys could be updated reversed which cache had lower p99.9 latency. I reproduced the result on two machines.</p>
+              <p>In my Java 21 benchmark, Caffeine had lower p99.9 response latency when writes targeted 2,048 keys. Chronicle Map was faster when writes spanned all 32,768 keys. I reproduced the reversal on two machines with 4 KiB values, 5% writes and 50,000 requests per second.</p>
               <div className="academic-links">
                 <a href={tailCachePublication.preprintUrl}>Zenodo ↗</a>
                 <a href="https://github.com/Enixes/TailCache">Code &amp; data ↗</a>
@@ -52,9 +63,10 @@ export function AcademicProfile() {
               </div>
             </article>
             <article>
-              <div className="academic-meta">2021 · Cognitive Computation · Peer reviewed</div>
+              <div className="academic-meta">Peer reviewed · First author</div>
               <h3><a href="https://doi.org/10.1007/s12559-021-09848-3">COVID-19 Infection Detection from Chest X-Ray Images Using Hybrid Social Group Optimization and Support Vector Classifier</a></h3>
-              <p>As first author, I developed a method to select image features for a support vector classifier.</p>
+              <p className="academic-citation">A. K. Singh, A. Kumar, M. Mahmud, M. S. Kaiser &amp; A. Kishore. <cite>Cognitive Computation</cite> 16, 1765–1777 (2024). Published online 4 March 2021.</p>
+              <p>When the search for useful X-ray features stalled, I added a mutation step to Social Group Optimization. This helped the algorithm explore new feature sets for a support vector classifier.</p>
               <div className="academic-links">
                 <a href="https://doi.org/10.1007/s12559-021-09848-3">Springer ↗</a>
                 <a href="https://github.com/Enixes/Hybrid-Social-Group-Optimization-algorithm">Code ↗</a>
@@ -62,14 +74,66 @@ export function AcademicProfile() {
             </article>
           </section>
         </div>
-        <section className="academic-history">
+        <section className="academic-history" id="experience">
           <h2>Education &amp; experience</h2>
           <ol>
-            {profileMilestones.map(({ id, academic, year }) => academic && (
-              <li key={id}><span>{academic.dates ?? year}</span>{academic.summary}</li>
+            {profileMilestones.map(({ id, academic }) => academic && (
+              <li key={id}>
+                <span className="academic-meta">{academic.dates}</span>
+                <div>
+                  <h3>{academic.title}</h3>
+                  <p>{academic.summary}</p>
+                  {academic.highlights && (
+                    <ul>{academic.highlights.map(item => <li key={item}>{item}</li>)}</ul>
+                  )}
+                </div>
+              </li>
             ))}
           </ol>
         </section>
+        <section id="awards">
+          <h2>Awards &amp; distinctions</h2>
+          <div className="academic-awards">
+            <dl>
+              {cv.recognition.map(({ title, detail }) => (
+                <div key={title}><dt>{title}</dt><dd>{detail}</dd></div>
+              ))}
+            </dl>
+            <div className="academic-photos">
+              {profileMilestones.map(({ id, preview }) => preview && ["recognition", "football", "ionathon"].includes(id) && (
+                <figure key={id}>
+                  <Image src={preview.src} alt={preview.alt} width={320} height={205} sizes="(max-width: 740px) 30vw, 240px" />
+                  <figcaption>{preview.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+        <div className="academic-spread academic-closing">
+          <section id="skills">
+            <h2>Technical skills</h2>
+            <dl>
+              {cv.academicSkills.map(({ category, items }) => (
+                <div key={category}><dt>{category}</dt><dd>{items.join(", ")}</dd></div>
+              ))}
+            </dl>
+          </section>
+          <section id="activities">
+            <h2>Activities</h2>
+            <article>
+              <h3>ION Football Community</h3>
+              <p>I co-founded a Friday football group for colleagues across departments. I managed pitch bookings and finances as the group grew to over 230 members in 18 months.</p>
+            </article>
+            <article>
+              <h3>Competitive programming</h3>
+              <p>I reached Specialist on Codeforces and competed in the International Collegiate Programming Contest (ICPC) during my B.Tech.</p>
+            </article>
+          </section>
+        </div>
+        <footer className="academic-links">
+          <Link href="/#profile-board">See the Journey ↗</Link>
+          <a href="#profile-top">Back to top ↑</a>
+        </footer>
       </div>
     </div>
   );

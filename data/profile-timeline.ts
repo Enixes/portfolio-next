@@ -4,7 +4,7 @@ import { cv } from "./cv";
 export type ProfileMilestone = {
   id: string;
   compact?: boolean;
-  academic?: { dates?: string; summary: string };
+  academic?: { dates: string; title: string; summary: string; highlights?: string[] };
   year: string;
   title: string;
   aside: string;
@@ -37,7 +37,11 @@ export const profileMilestones: ProfileMilestone[] = [
     ],
   },
   {
-    academic: { dates: "2016–2020", summary: "B.Tech in Computer Science and Engineering, Maharaja Agrasen Institute of Technology, Delhi" },
+    academic: {
+      dates: "Aug 2016 – Sep 2020",
+      title: "B.Tech in Computer Science and Engineering",
+      summary: "Maharaja Agrasen Institute of Technology, Guru Gobind Singh Indraprastha University, Delhi. First Division with a CGPA of 8.25/10.",
+    },
     id: "degree", year: "2016", title: "Started computer science at MAIT", aside: "The syllabus was only the beginning.", chapter: "A foundation",
     highlight: "Began a B.Tech in Computer Science and Engineering in Delhi.", tone: "blue", doodle: "brackets",
     preview: { src: "/profile/degree-illustration.svg", alt: "Illustration of a graduation cap and computer science course notes", caption: "CSE at MAIT · illustration" },
@@ -64,7 +68,11 @@ export const profileMilestones: ProfileMilestone[] = [
     ],
   },
   {
-    academic: { summary: "Software development internship, Holisol Logistics" },
+    academic: {
+      dates: "Jun – Sep 2019",
+      title: "Software Development Intern · Holisol Logistics",
+      summary: "I built and deployed a Django app that generated daily delivery run sheets. I took it from requirements to a demo for the founder, who approved it for live use in Delhi.",
+    },
     id: "holisol", year: "2019", title: "Shipped Holisol’s daily run-sheet tool", aside: "The code got a real shift.", chapter: "First production delivery",
     highlight: "Built a Django delivery tool approved for daily operations.", tone: "pink", doodle: "route",
     preview: { src: "/profile/holisol-official-logo.png", alt: "Official Holisol Logistics logo", caption: "Holisol · official logo" },
@@ -84,7 +92,19 @@ export const profileMilestones: ProfileMilestone[] = [
     proof: [{ label: "Check on LinkedIn", href: cv.linkedin }],
   },
   {
-    academic: { dates: "2020–present", summary: "Software engineering at ION Group, working on trading systems and recovery" },
+    academic: {
+      dates: "Aug 2020 – present",
+      title: "Senior Software Development Engineer · ION Group",
+      summary: "In Noida, I develop and support XTP, a real-time back-office system for trading firms and banks.",
+      highlights: [
+        "I worked with traders to redesign end-of-day processing. The multithreaded Java implementation increased throughput 20× with no production incidents.",
+        "My persistent off-heap cache removed inter-process calls and made supported XTP workflows up to 50× faster.",
+        "I used linear regression to cut daily historical data cleanup from 5–10 hours to 30–45 minutes while banking systems stayed online.",
+        "I built Alazium, a Python tool that analyses over 100 GB of logs and cut incident triage time by 30%.",
+        "Automating recovery after end-of-day processing stalls cut downtime by 90% and eliminated after-hours calls for that workflow.",
+        "Caching build dependencies in parallel cut build times by up to 40% and monthly AWS costs by 35%.",
+      ],
+    },
     id: "ion", year: "2020–now", title: "Joined ION to work on trading systems", aside: "The edge cases had a clock.", chapter: "Production systems",
     highlight: "Working on real-time trading workflows, recovery, and throughput.", tone: "lilac", doodle: "clock",
     preview: { src: "/profile/ion-official-logo.png", alt: "Official ION Group logo", caption: "ION · official logo" },
@@ -111,6 +131,11 @@ export const profileMilestones: ProfileMilestone[] = [
     proof: [{ label: "Read the published paper", href: "https://link.springer.com/article/10.1007/s12559-021-09848-3" }],
   },
   {
+    academic: {
+      dates: "Dec 2024 – present",
+      title: "Co-founder and Technical Director · Boxy Buildcon",
+      summary: "I lead home automation in Noida alongside my work at ION. I translate client requirements into system designs, work on installations, handle marketing and supervise selected projects on site.",
+    },
     id: "boxy", year: "2024–now", title: "Co-founded Boxy Buildcon", aside: "The systems stepped off-screen.", chapter: "Home automation",
     highlight: "Leading technical work for home-automation projects.", tone: "green", doodle: "house",
     paragraphs: [
@@ -134,7 +159,11 @@ export const profileMilestones: ProfileMilestone[] = [
     paragraphs: [], proof: [{ label: "IONathon recognition", href: "https://lnkd.in/p/g48cHXEA" }],
   },
   {
-    academic: { dates: "2026–present", summary: "Independent research on Java cache performance, inspired by our IONathon prototype" },
+    academic: {
+      dates: "2026 – present",
+      title: "Independent research · TailCache",
+      summary: "Our IONathon prototype led me to study when moving data off the Java heap improves tail latency. I built a benchmark that separates time spent inside a cache operation from the full response time a scheduled request experiences.",
+    },
     id: "tailcache-start", year: "2026", title: "Started TailCache", chapter: "Systems research",
     aside: "When does moving a Java cache off-heap make the slowest requests faster?",
     highlight: "I compared Caffeine and Chronicle Map on Java 21, measuring how long the same reads and writes took in each cache.",

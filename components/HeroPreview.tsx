@@ -1,3 +1,4 @@
+import { ProfileSwitch } from "./ProfileSwitch";
 import { tailCacheStatus } from "@/data/tailcache";
 import { FieldNotesBoard } from "./FieldNotesBoard";
 import { BreezeController } from "@/components/BreezeController";
@@ -108,13 +109,10 @@ export function HeroPreview() {
               <span className="note-spotlight spotlight-thesis" aria-hidden="true" />
               <span className="note-spotlight spotlight-result" aria-hidden="true" />
 
-              <a className="board-zone board-zone-profile" href="#profile-board" aria-label="Open the Profile board">
-                <svg className="zone-mark zone-mark-profile" viewBox="0 0 180 56" aria-hidden="true">
-                  <path pathLength={100} d="M13 11 C48 7 118 8 166 11 L163 44 C116 48 54 47 10 42 Z" />
-                  <path pathLength={100} d="M18 7 L170 14 M7 38 L157 50" />
-                </svg>
-                <span>00 / Profile</span>
-              </a>
+              <div className="board-zone board-zone-profile">
+                <a className="profile-zone-link" href="#profile-board" aria-label="Open the Profile board" tabIndex={-1} />
+                <ProfileSwitch current="landing" />
+              </div>
               <a className="board-zone board-zone-work" href="#work-board" aria-label="Open the Systems and Work board">
                 <svg className="zone-mark zone-mark-work" viewBox="0 0 235 58" aria-hidden="true">
                   <path pathLength={100} d="M17 4 L207 3 L229 27 L207 55 L18 54 L5 28 Z" />

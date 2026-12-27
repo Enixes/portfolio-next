@@ -5,7 +5,7 @@
   background: #e7e1ce;
   border: 1px solid #c2baa7;
   border-radius: 6px;
-  font: 700 14px/1.2 Arial, sans-serif;
+  font: 700 14px/1.2 var(--sans);
   white-space: nowrap;
 }
 .profile-switch > * { padding: 9px 17px; color: #23594f; border-radius: 3px; }

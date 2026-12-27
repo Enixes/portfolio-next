@@ -37,7 +37,7 @@ const stories: readonly ChitStory[] = [
 ];
 
 function dive(section: ChitStory["section"]) {
-  document.querySelector<HTMLAnchorElement>(`.board-zone-${section}`)?.click();
+  document.querySelector<HTMLAnchorElement>(`.preview-hero a[href="#${section}-board"]`)?.click();
 }
 
 export function HeroChitExperience() {

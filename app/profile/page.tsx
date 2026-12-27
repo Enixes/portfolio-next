@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { AcademicProfile } from "@/components/AcademicProfile";
 
-const title = "Asu Singh — Systems research";
-const description = "My work on Java cache performance and tail latency, publications, education and engineering experience.";
+const title = "Asu Singh — Academic profile";
+const description = "Research in Java cache performance and machine learning, publications, education, engineering experience, awards, skills and activities.";
 
 export const metadata: Metadata = {
   title: { absolute: title },

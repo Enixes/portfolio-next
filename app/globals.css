@@ -11,6 +11,7 @@
   --sans: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   --hand: "Bradley Hand", "Segoe Print", "Comic Sans MS", cursive;
+  --marker: "Marker Felt", "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
 }
 
 * { box-sizing: border-box; }
@@ -1106,6 +1107,31 @@ html[data-board-entered="true"] .preview-nav .preview-overview { display: block;
 }
 .board-zone:focus-visible { outline: none; }
 .board-zone-profile { color: #76508d; }
+.profile-zone-link { position: absolute; inset: 0; cursor: zoom-in; border-radius: inherit; }
+.board-zone-profile .profile-switch {
+  position: relative;
+  z-index: 3;
+  left: 6%;
+  font-size: 13px;
+  padding: 3px;
+}
+.board-zone-profile .profile-switch a { padding: 7px 12px; }
+.board-zone-profile .profile-switch a:first-child {
+  background: #23594f;
+  color: #fffaf0;
+}
+.board-zone-profile .profile-switch a:hover { text-decoration: underline; text-underline-offset: 3px; }
+@media (min-width: 761px) {
+  .board-zone-profile .profile-switch { top: -4px; }
+}
+@media (min-width: 761px) and (max-width: 900px) {
+  .board-zone-profile .profile-switch { top: 1px; }
+  .evidence-board .profile-photo { top: 5%; width: 26%; }
+}
+@media (max-width: 760px) {
+  .board-zone-profile .profile-switch { top: -6px; }
+  .board-zone-profile .profile-switch a { padding: 10px 13px; }
+}
 .board-zone-blog { color: #287694; }
 .board-zone-life { color: #4f873c; }
 
@@ -1134,7 +1160,7 @@ html[data-board-entered="true"] .preview-nav .preview-overview { display: block;
   stroke-width: 2.2;
   animation-delay: .18s;
 }
-.zone-mark-profile { width: clamp(124px, 55%, 178px); }
+
 .zone-mark-work {
   top: -13px;
   width: clamp(184px, 39%, 244px);
@@ -1987,12 +2013,12 @@ html[data-board-entered="true"] .preview-header.floating-header {
   transform: rotate(-.3deg);
 }
 .dock-brand {
-  padding: 10px 8px 10px 11px;
+  padding: 2px 6px 2px 4px;
   color: #f4ead9;
   font-size: 9px;
   letter-spacing: .045em;
 }
-.dock-brand > span:first-child { width: 7px; height: 7px; }
+.dock-brand img { flex: none; }
 .dock-brand-slash { color: #e1b663; font: 700 13px/1 var(--hand); }
 .preview-brand .dock-brand-slash { width: auto; height: auto; border-radius: 0; background: none; box-shadow: none; }
 .dock-links {
@@ -2364,7 +2390,6 @@ html[data-zoom-section="contact-board"] .contact-sketch-dot { animation: contact
     text-transform: uppercase;
   }
   .dock-map-trigger small { color: #e4bc76; font-size: 9px; }
-  .dock-map-glyph { color: #e1bd79; font-size: 19px; }
   .dock-resume-compact.resume-link { width: 170px; min-height: 44px; padding-inline: 7px; }
   .dock-resume-compact .resume-caption b { font-size: 8px; }
   .dock-resume-compact .resume-caption small { font-size: 8px; }

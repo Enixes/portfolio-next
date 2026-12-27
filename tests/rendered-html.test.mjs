@@ -61,6 +61,9 @@ test("the default journey and the static academic profile link to each other", a
   const home = await (await render()).text();
   assert.match(home, /href="\/profile"[^>]*>Academic profile/);
   assert.match(home, /id="profile-board-story-title"/);
+  const profileLinks = home.match(/<nav class="profile-switch"[^>]*>(.*?)<\/nav>/s)?.[1] ?? "";
+  assert.match(profileLinks, /href="#profile-board"[^>]*>Journey<\/a>/);
+  assert.match(profileLinks, /href="\/profile"[^>]*>Academic profile<\/a>/);
   const response = await render("/profile");
   assert.equal(response.status, 200);
   const profile = await response.text();
@@ -72,6 +75,15 @@ test("the default journey and the static academic profile link to each other", a
   assert.match(profile, /Journal submission planned/);
   assert.match(profile, /10\.1007\/s12559-021-09848-3/);
   assert.match(profile, /Maharaja Agrasen[\s\S]+Holisol Logistics[\s\S]+ION Group[\s\S]+Independent research/);
+  for (const text of [
+    "8.25/10", "Boxy Buildcon", "Alazium", "IONathon XTP 1.0", "top three", "Player of the Tournament",
+    "HackBMU", "JEE Advanced", "DST INSPIRE", "Certificate of Merit", "Technical skills", "JMH",
+    "PL/SQL", "Metaheuristic optimization", "Codeforces", "ICPC", "230 members",
+  ]) assert.ok(profile.includes(text), text);
+  for (const id of ["research", "experience", "awards", "skills", "activities"]) {
+    assert.ok(profile.includes(`href="#${id}"`) && profile.includes(`id="${id}"`), id);
+  }
+  for (const page of [home, profile]) assert.match(page, /src="\/chime\.svg"/);
   assert.doesNotMatch(profile, /war-room-intro|data-board-panel|profile-playback-control|profile-chit-toggle/);
 });
 
