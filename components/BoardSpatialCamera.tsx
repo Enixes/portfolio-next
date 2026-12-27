@@ -37,7 +37,6 @@ html[data-spatial-camera="true"] .scroll-board-panel {
   will-change: transform, opacity;
 }
 html[data-spatial-camera="true"] .story-board-frame { min-height: 0 !important; }
-html[data-spatial-camera="true"] .profile-live-mounted { display: block !important; }
 html[data-spatial-camera="true"] .story-board-surface {
   background: transparent !important; box-shadow: none !important;
 }
@@ -57,7 +56,6 @@ html[data-spatial-camera="true"] .board-story-progress {
 .board-entry-overlay { position: fixed; inset: 0; z-index: 35; overflow: hidden; pointer-events: none; }
 .board-entry-veil { position: absolute; inset: 0; background: #fff; opacity: 0; }
 .board-entry-clone, .board-entry-clone * { animation: none !important; transition: none !important; }
-html[data-spatial-camera="true"] .profile-live-mounted,
 html[data-spatial-camera="true"] .scroll-board-gold .story-board-surface {
   overflow-y: auto;
   touch-action: pan-y pinch-zoom;
@@ -130,7 +128,7 @@ export function BoardSpatialCamera() {
         const participating = transitioning ? index === from || index === to : index === settledIndex;
         const visible = reducedMotion.matches ? index === settledIndex : participating;
         // Motion carries a board out of view. Its paper and contents stay opaque
-        // throughout departure, including Profile's one-time entrance animation.
+        // throughout departure.
         const opacity = visible ? 1 : 0;
         if (visible) panel.dataset.boardVisited = "true";
         const active = (reducedMotion.matches || !transitioning) && index === settledIndex;

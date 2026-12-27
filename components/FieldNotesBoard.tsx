@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { TailCachePublication } from "@/components/TailCachePublication";
 import { tailCacheSeries, milestoneDate, notePath } from "@/data/field-notes";
 import { BoardEndCue } from "./BoardEndCue";
@@ -31,7 +32,7 @@ export function FieldNotesBoard({ standalone = false }: { standalone?: boolean }
             </li>)}</ol>
           </nav>
         </div>
-        {standalone ? <a className="tc-home" href="/">← Asu Singh’s portfolio</a> : <BoardEndCue from="blog" />}
+        {standalone ? <Link className="tc-home" href="/">← Asu Singh’s portfolio</Link> : <BoardEndCue from="blog" />}
       </div>
     </div>
   </div>;

@@ -5,7 +5,6 @@ import { WorkExperienceStory } from "@/components/WorkExperienceStory";
 import { LifeBoardPortal } from "@/components/LifeBoardPortal";
 import { BoardStoryAutoNavigator } from "@/components/BoardStoryAutoNavigator";
 import { BoardSpatialCamera } from "@/components/BoardSpatialCamera";
-import { ProfileLiveBoardPortal } from "@/components/ProfileLiveBoardPortal";
 import { BoardAliveLayer } from "@/components/BoardAliveLayer";
 import { BoardTechnicalSketches } from "@/components/BoardTechnicalSketches";
 import { BoardZoomBridge } from "@/components/BoardZoomBridge";
@@ -22,7 +21,6 @@ export default function Home() {
     <>
       <HeroPreview />
       <BoardZoomBridge />
-      <ProfileLiveBoardPortal />
       <WorkCvBoardPortal />
       <WorkExperienceStory />
       <LifeBoardPortal />

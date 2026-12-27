@@ -36,17 +36,14 @@ test("renders the afternoon board, contact channels, and section routes", async 
 });
 
 test("keeps the board story and expandable case content grounded", async () => {
-  const [hero, controller, work, workPolish, profile, room, photo] = await Promise.all([
+  const [hero, controller, work, workPolish, room] = await Promise.all([
     readFile(new URL("../components/HeroPreview.tsx", import.meta.url), "utf8"),
     readFile(new URL("../components/BoardScrollController.tsx", import.meta.url), "utf8"),
     readFile(new URL("../components/WorkCvBoardPortal.tsx", import.meta.url), "utf8"),
     readFile(new URL("../components/WorkCaseBoardPolish.tsx", import.meta.url), "utf8"),
-    readFile(new URL("../data/profile-timeline.ts", import.meta.url), "utf8"),
     stat(new URL("../public/room/afternoon-studio.webp", import.meta.url)),
-    stat(new URL("../public/profile/kv-ceremony-2014.webp", import.meta.url)),
   ]);
   assert.ok(room.size > 0 && room.size < 500_000);
-  assert.ok(photo.size > 0 && photo.size < 250_000);
   assert.match(hero, /HeroChitExperience/);
   assert.match(controller, /boardGeometry/);
   assert.match(controller, /root\.dataset\.introComplete = "true"/);
@@ -60,10 +57,24 @@ test("keeps the board story and expandable case content grounded", async () => {
   assert.match(workPolish, /window\.addEventListener\("wheel", onWheel/);
   assert.match(workPolish, /window\.addEventListener\("touchmove", onTouchMove/);
   assert.doesNotMatch(workPolish, /onPointerDown|is-dragging/);
-  assert.match(profile, /KV ceremony · Feb 2014/);
-  assert.match(profile, /DST INSPIRE certificate/);
-  assert.match(profile, /injectorist-readme-capture\.webp/);
-  assert.match(profile, /boxy-homepage-capture\.webp/);
+});
+
+test("the embedded and standalone profiles serve research and chronology without playback", async () => {
+  const home = await (await render()).text();
+  const page = await render("/profile");
+  assert.equal(page.status, 200);
+  const profile = await page.text();
+  assert.match(home, /href="\/profile"/);
+  assert.match(profile, /<h1[^>]*>Asu Singh<\/h1>/);
+  assert.doesNotMatch(profile, /war-room-intro|data-board-panel/);
+  for (const html of [home, profile]) {
+    assert.match(html, /Research interests/);
+    assert.match(html, /10\.5281\/zenodo\.24565888/);
+    assert.match(html, /Journal submission planned/);
+    assert.match(html, /10\.1007\/s12559-021-09848-3/);
+    assert.match(html, /DST INSPIRE science camp[\s\S]+Maharaja Agrasen[\s\S]+Holisol Logistics[\s\S]+Independent systems research/);
+    assert.doesNotMatch(html, /profile-playback-control|profile-chit-toggle/);
+  }
 });
 
 test("each linked TailCache milestone renders an article at its own URL", async () => {

@@ -35,7 +35,6 @@ export function BoardScrollController() {
     let overlay: HTMLElement | null = null;
     let targetIndex = 0;
     let lastIndex = 0;
-    let profileVisited = false;
     const intro = document.querySelector<HTMLElement>(".war-room-intro");
     let introTimer = 0;
 
@@ -103,7 +102,6 @@ export function BoardScrollController() {
       const atBoard = Math.abs(window.scrollY - sectionTop(index)) <= 2;
       if (!atBoard && window.scrollY >= storyTop - 1) return;
       const hash = atBoard ? "#" + sectionIds[index] : "#top";
-      if (atBoard && index === 0) profileVisited = true;
       if (window.location.hash !== hash) window.history.replaceState(window.history.state, "", hash);
     };
 
@@ -122,11 +120,8 @@ export function BoardScrollController() {
       root.dataset.boardNavigating = "true";
       root.dataset.boardDestination = String(index);
       root.style.scrollBehavior = "auto";
-      // Profile keeps its place after its first visit so its story can resume.
-      // The other boards continue to arrive at their headers.
       const surface = toHero ? null : boardSurface(panels[index]);
-      if (surface && (index !== 0 || !profileVisited) &&
-          (options.reset || index !== previous || fromHero)) surface.scrollTop = 0;
+      if (surface && (options.reset || index !== previous || fromHero)) surface.scrollTop = 0;
       const destination = toHero ? 0 : sectionTop(index);
       const finish = () => {
         tween = null;
@@ -138,10 +133,9 @@ export function BoardScrollController() {
         window.history.replaceState(null, "", toHero ? "#top" : "#" + sectionIds[index]);
         if (toHero) document.querySelector<HTMLElement>(".preview-brand")?.focus({ preventScroll: true });
         else panels[options.index]?.focus({ preventScroll: true });
-        if (index === 0) profileVisited = true;
         render();
       };
-      if (options.immediate || reducedMotion.matches) {
+      if (index === 0 || options.immediate || reducedMotion.matches) {
         finish();
         return;
       }

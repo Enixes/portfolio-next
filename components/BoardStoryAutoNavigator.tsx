@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { BOARD_NAVIGATE_EVENT, PROFILE_INTERRUPT_EVENT, WORK_SKILL_INTERRUPT_EVENT, boardSurface, readingDestination } from "./board-navigation";
+import { BOARD_NAVIGATE_EVENT, WORK_SKILL_INTERRUPT_EVENT, boardSurface, readingDestination } from "./board-navigation";
 
 const styles = `
 /*
@@ -156,32 +156,16 @@ export function BoardStoryAutoNavigator() {
           ["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End"].includes(event.key)) {
         window.dispatchEvent(new Event(WORK_SKILL_INTERRUPT_EVENT));
       }
-      const profileActive = document.documentElement.dataset.zoomSection === "profile-board";
-      const profileControl = event.target instanceof Element &&
-        Boolean(event.target.closest(".profile-chit-toggle,.profile-playback-control"));
-      const playbackActivation = event.target instanceof Element &&
-        Boolean(event.target.closest(".profile-playback-control")) &&
-        ["Enter", " "].includes(event.key);
-      if (profileActive && !playbackActivation &&
-          ["ArrowDown", "ArrowUp", "PageDown", "PageUp", " ", "Home", "End", "Enter"].includes(event.key)) {
-        window.dispatchEvent(new Event(PROFILE_INTERRUPT_EVENT));
-      }
-      if (profileActive && (event.key === "Home" || event.key === "End") &&
-          (!isInteractiveTarget(event.target) || profileControl)) {
+      if (isInteractiveTarget(event.target)) return;
+      if (root.dataset.zoomSection === "profile-board" && (event.key === "Home" || event.key === "End")) {
         const surface = boardSurface(panels[0]);
         if (surface) {
           surface.scrollTop = event.key === "Home" ? 0 : surface.scrollHeight;
-          if (event.target instanceof Element && event.target.closest(".profile-chit-toggle")) {
-            const chits = surface.querySelectorAll<HTMLElement>(".profile-chit-toggle");
-            chits[event.key === "Home" ? 0 : chits.length - 1]?.focus({ preventScroll: true });
-          }
           event.preventDefault();
           event.stopImmediatePropagation();
           return;
         }
       }
-      if (isInteractiveTarget(event.target) && !(profileActive && profileControl &&
-          ["ArrowDown", "ArrowUp", "PageDown", "PageUp"].includes(event.key))) return;
       const direction = event.key === "ArrowDown" || event.key === "PageDown" ? 1
         : event.key === "ArrowUp" || event.key === "PageUp" ? -1
         : event.key === " " ? event.shiftKey ? -1 : 1 : 0;

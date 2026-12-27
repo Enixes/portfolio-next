@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { TailCachePublication } from "@/components/TailCachePublication";
 import type { Metadata } from "next";
 import { siteUrl } from "@/lib/site-url";
@@ -43,7 +44,7 @@ export default async function TailCacheArticle({ params }: Props) {
       temporalCoverage: note.date,
     }).replace(/</g, "\\u003c") }} />
     <div className="tc-reader-shell">
-      <nav className="tc-reader-nav" aria-label="Portfolio"><a href="/field-notes">← Field Notes</a><a href="/">Asu Singh</a></nav>
+      <nav className="tc-reader-nav" aria-label="Portfolio"><a href="/field-notes">← Field Notes</a><Link href="/profile">Asu Singh</Link></nav>
       <article className="tc-page">
         <header>
           <span className="tc-label">TailCache · Part {index + 1} of {tailCacheSeries.length}</span>
