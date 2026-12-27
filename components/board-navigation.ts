@@ -1,6 +1,7 @@
 /** Shared by gesture routing, hash navigation and the camera. The first
  * checkpoint is the start of the sticky board, with no invisible lead-in. */
 export const BOARD_NAVIGATE_EVENT = "board:navigate";
+export const PROFILE_INTERRUPT_EVENT = "profile:interrupt";
 export const WORK_SKILL_INTERRUPT_EVENT = "work:skill-interrupt";
 export type BoardNavigation = { index: number; immediate?: boolean; reset?: boolean };
 
@@ -25,7 +26,7 @@ export function boardGeometry(story: HTMLElement, count: number) {
 
 export function boardSurface(panel: HTMLElement) {
   return panel.querySelector<HTMLElement>(
-    ".work-cv-board,.life-live-board,.blog-live-board,.profile-board",
+    ".work-cv-board,.life-live-board,.blog-live-board,.profile-live-mounted",
   ) ?? panel.querySelector<HTMLElement>(".story-board-surface");
 }
 
@@ -37,7 +38,7 @@ export function readingDestination(surface: HTMLElement, direction: number) {
   const page = Math.max(120, surface.clientHeight * .72);
   const edge = surface.getBoundingClientRect().top;
   const headings = Array.from(surface.querySelectorAll<HTMLElement>(
-    ".work-section-heading,.work-story-company,.blog-article,.blog-archive,.life-card,.academic-body section",
+    ".work-section-heading,.work-story-company,.blog-article,.blog-archive,.life-card,.profile-timeline-chit",
   )).map((node) => Math.max(0, Math.min(maximum,
     current + node.getBoundingClientRect().top - edge - 24)));
   const stops = [0, ...headings, maximum].sort((a, b) => a - b);

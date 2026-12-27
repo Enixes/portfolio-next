@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 
-type BoardKind = "work" | "blog" | "life" | "contact";
+type BoardKind = "profile" | "work" | "blog" | "life" | "contact";
 
 type BoardTarget = {
   kind: BoardKind;
@@ -11,6 +11,7 @@ type BoardTarget = {
 };
 
 const boardSpecs = [
+  ["profile", "profile-board-story-title"],
   ["work", "work-board-story-title"],
   ["blog", "blog-board-story-title"],
   ["life", "life-board-story-title"],
@@ -28,6 +29,13 @@ const styles = `
 .story-case h3,
 .story-case strong,
 .story-board-footnote,
+.profile-live-header h2,
+.profile-now-card h3,
+.profile-project-card h3,
+.profile-mini-chit strong,
+.profile-status-stamp,
+.profile-pencil,
+.profile-live-footnote,
 .work-cv-header h2,
 .work-company-chit h3,
 .work-company-chit em,
@@ -43,6 +51,7 @@ const styles = `
 }
 
 .story-board-header > span,
+.profile-live-header > span,
 .work-cv-header > div > span {
   font-family: var(--marker) !important;
   letter-spacing: .045em !important;
@@ -52,6 +61,8 @@ const styles = `
 
 /* Animated rough highlighter strokes. They draw, hold, erase, and redraw. */
 .story-case strong,
+.profile-project-card h3,
+.profile-now-card h3,
 .work-evidence-chit strong {
   position: relative;
   z-index: 1;
@@ -66,17 +77,21 @@ const styles = `
 }
 
 .scroll-board-panel[style*="opacity: 1"] .story-case:nth-child(1) strong,
+.scroll-board-panel[style*="opacity: 1"] .profile-project-tailcache h3,
 .scroll-board-panel[style*="opacity: 1"] .ion-evidence-a strong {
   animation: aliveMarkerHighlight 7.4s cubic-bezier(.2,.72,.22,1) .35s infinite;
 }
 .scroll-board-panel[style*="opacity: 1"] .story-case:nth-child(2) strong,
+.scroll-board-panel[style*="opacity: 1"] .profile-project-agent h3,
 .scroll-board-panel[style*="opacity: 1"] .ion-evidence-b strong {
   animation: aliveMarkerHighlight 8.1s cubic-bezier(.2,.72,.22,1) 1.4s infinite;
 }
 .scroll-board-panel[style*="opacity: 1"] .story-case:nth-child(3) strong,
+.scroll-board-panel[style*="opacity: 1"] .profile-project-game h3,
 .scroll-board-panel[style*="opacity: 1"] .ion-evidence-c strong {
   animation: aliveMarkerHighlight 8.8s cubic-bezier(.2,.72,.22,1) 2.3s infinite;
 }
+.scroll-board-panel[style*="opacity: 1"] .profile-now-card h3,
 .scroll-board-panel[style*="opacity: 1"] .ion-evidence-d strong {
   animation: aliveMarkerHighlightBlue 9.2s cubic-bezier(.2,.72,.22,1) 3.1s infinite;
 }
@@ -90,12 +105,14 @@ const styles = `
 }
 
 .story-board-header h2,
+.profile-live-header h2,
 .work-cv-header h2 {
   position: relative;
   width: fit-content;
   max-width: 100%;
 }
 .story-board-header h2::after,
+.profile-live-header h2::after,
 .work-cv-header h2::after {
   content: "";
   position: absolute;
@@ -112,11 +129,13 @@ const styles = `
   transform-origin: left center;
 }
 .scroll-board-panel[style*="opacity: 1"] .story-board-header h2::after,
+.scroll-board-panel[style*="opacity: 1"] .profile-live-header h2::after,
 .scroll-board-panel[style*="opacity: 1"] .work-cv-header h2::after {
   animation: aliveUnderline 6.8s cubic-bezier(.18,.76,.24,1) .4s infinite;
 }
 
 /* Doodles live behind the pinned evidence, like marks already on the board. */
+.profile-live-board,
 .work-cv-board { z-index: 1; }
 .board-alive-layer {
   position: absolute;
@@ -169,6 +188,11 @@ const styles = `
   animation: aliveNoteBreathe 5.8s ease-in-out var(--note-delay, 1.8s) infinite alternate;
 }
 
+/* Profile doodles */
+.alive-profile .doodle-a { left:31%; top:10%; width:13%; --doodle-ink:#a02f2a; --delay:.45s; --dur:8.8s; transform:rotate(-4deg); }
+.alive-profile .doodle-b { right:1.5%; top:51%; width:13%; --doodle-ink:#315d72; --delay:2.2s; --dur:10.2s; transform:rotate(6deg); }
+.alive-profile .note-a { left:34%; top:49%; --note-r:-5deg; --note-delay:1.1s; }
+.alive-profile .note-b { right:23%; top:15%; --note-ink:#9b302a; --note-r:4deg; --note-delay:2.6s; }
 
 /* Work doodles */
 .alive-work .doodle-a { left:31%; bottom:3%; width:15%; --doodle-ink:#315d72; --delay:.8s; --dur:9.6s; transform:rotate(-2deg); }
@@ -230,10 +254,27 @@ const styles = `
 @media (prefers-reduced-motion:reduce) {
   .board-alive-path,.board-alive-faint { stroke-dashoffset:0!important; animation:none!important; }
   .alive-marker-note { animation:none!important; }
-  .story-case strong,.work-evidence-chit strong { background-size:100% 42%!important; animation:none!important; }
-  .story-board-header h2::after,.work-cv-header h2::after { transform:rotate(-1.2deg) scaleX(1)!important; animation:none!important; }
+  .story-case strong,.profile-project-card h3,.profile-now-card h3,.work-evidence-chit strong { background-size:100% 42%!important; animation:none!important; }
+  .story-board-header h2::after,.profile-live-header h2::after,.work-cv-header h2::after { transform:rotate(-1.2deg) scaleX(1)!important; animation:none!important; }
 }
 `;
+
+function ProfileDoodles() {
+  return (
+    <>
+      <svg className="doodle-a" viewBox="0 0 180 120" aria-hidden="true">
+        <path className="board-alive-path" pathLength="1" d="M12 88 C34 69 51 66 70 72 C89 79 104 67 119 47 C132 31 146 24 166 28" />
+        <path className="board-alive-faint" pathLength="1" d="M118 47 l24 3 -11 -23 M45 94 C54 102 67 107 79 108" />
+      </svg>
+      <svg className="doodle-b" viewBox="0 0 160 130" aria-hidden="true">
+        <path className="board-alive-path" pathLength="1" d="M19 104 L19 38 L55 38 L55 18 L96 18 L96 52 L137 52 L137 104 Z" />
+        <path className="board-alive-faint" pathLength="1" d="M31 51 h12 v13 H31z M68 31 h13 v14 H68z M110 65 h13 v15 h-13z M10 105 C52 111 111 109 149 103" />
+      </svg>
+      <span className="alive-marker-note note-a">build → measure → break → learn</span>
+      <span className="alive-marker-note note-b">currently: deliberately uncomfortable projects</span>
+    </>
+  );
+}
 
 function WorkDoodles() {
   return (
@@ -306,6 +347,7 @@ function ContactDoodles() {
 }
 
 function BoardDoodles({ kind }: { kind: BoardKind }) {
+  if (kind === "profile") return <ProfileDoodles />;
   if (kind === "work") return <WorkDoodles />;
   if (kind === "blog") return <BlogDoodles />;
   if (kind === "life") return <LifeDoodles />;

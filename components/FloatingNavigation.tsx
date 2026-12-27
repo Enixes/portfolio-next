@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { cv } from "@/data/cv";
 import { FurinChime } from "@/components/FurinChime";
 
@@ -104,6 +105,7 @@ export function FloatingNavigation() {
               {item.label}
             </a>
           ))}
+          <Link href="/profile">Academic profile ↗</Link>
         </nav>
         <div className="dock-resume-anchor">
           <div className="dock-desktop-resume"><ResumeFieldFile /></div>
@@ -126,6 +128,9 @@ export function FloatingNavigation() {
               <small>{String(index).padStart(2, "0")}</small><span>{item.label}</span><span aria-hidden="true">↗</span>
             </a>
           ))}
+          <Link href="/profile" onClick={() => setOpen(false)}>
+            <small>AS</small><span>Academic profile</span><span aria-hidden="true">↗</span>
+          </Link>
         </nav>
       </div>
     </header>

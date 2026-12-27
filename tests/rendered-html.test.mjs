@@ -59,22 +59,22 @@ test("keeps the board story and expandable case content grounded", async () => {
   assert.doesNotMatch(workPolish, /onPointerDown|is-dragging/);
 });
 
-test("the embedded and standalone profiles serve research and chronology without playback", async () => {
+test("the default journey and the static academic profile link to each other", async () => {
   const home = await (await render()).text();
-  const page = await render("/profile");
-  assert.equal(page.status, 200);
-  const profile = await page.text();
-  assert.match(home, /href="\/profile"/);
+  assert.match(home, /href="\/profile"[^>]*>Academic profile/);
+  assert.match(home, /id="profile-board-story-title"/);
+  const response = await render("/profile");
+  assert.equal(response.status, 200);
+  const profile = await response.text();
   assert.match(profile, /<h1[^>]*>Asu Singh<\/h1>/);
-  assert.doesNotMatch(profile, /war-room-intro|data-board-panel/);
-  for (const html of [home, profile]) {
-    assert.match(html, /Research interests/);
-    assert.match(html, /10\.5281\/zenodo\.24565888/);
-    assert.match(html, /Journal submission planned/);
-    assert.match(html, /10\.1007\/s12559-021-09848-3/);
-    assert.match(html, /DST INSPIRE science camp[\s\S]+Maharaja Agrasen[\s\S]+Holisol Logistics[\s\S]+Independent systems research/);
-    assert.doesNotMatch(html, /profile-playback-control|profile-chit-toggle/);
-  }
+  assert.match(profile, /href="\/#profile-board"[^>]*>Journey/);
+  assert.match(profile, /aria-current="page">Academic profile/);
+  assert.match(profile, /Current research question/);
+  assert.match(profile, /10\.5281\/zenodo\.24565888/);
+  assert.match(profile, /Journal submission planned/);
+  assert.match(profile, /10\.1007\/s12559-021-09848-3/);
+  assert.match(profile, /Maharaja Agrasen[\s\S]+Holisol Logistics[\s\S]+ION Group[\s\S]+Independent research/);
+  assert.doesNotMatch(profile, /war-room-intro|data-board-panel|profile-playback-control|profile-chit-toggle/);
 });
 
 test("each linked TailCache milestone renders an article at its own URL", async () => {

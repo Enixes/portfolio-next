@@ -1,0 +1,20 @@
+.profile-switch {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  background: #e7e1ce;
+  border: 1px solid #c2baa7;
+  border-radius: 6px;
+  font: 700 14px/1.2 Arial, sans-serif;
+  white-space: nowrap;
+}
+.profile-switch > * { padding: 9px 17px; color: #23594f; border-radius: 3px; }
+.profile-switch [aria-current] { background: #23594f; color: #fffaf0; box-shadow: 1px 2px 2px #0023; }
+.profile-switch a:hover { background: #f8f3e3; }
+@media (max-width: 740px) {
+  .profile-switch { font-size: 13px; }
+  .profile-switch > * { padding: 9px 10px; }
+}
+@media (max-width: 380px) {
+  .profile-switch > * { padding-inline: 7px; }
+}
