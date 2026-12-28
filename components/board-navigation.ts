@@ -37,10 +37,11 @@ export function readingDestination(surface: HTMLElement, direction: number) {
   const current = surface.scrollTop;
   const page = Math.max(120, surface.clientHeight * .72);
   const edge = surface.getBoundingClientRect().top;
+  const clearance = parseFloat(getComputedStyle(surface).scrollPaddingTop) || 24;
   const headings = Array.from(surface.querySelectorAll<HTMLElement>(
     ".work-section-heading,.work-story-company,.blog-article,.blog-archive,.life-card,.profile-timeline-chit",
   )).map((node) => Math.max(0, Math.min(maximum,
-    current + node.getBoundingClientRect().top - edge - 24)));
+    current + node.getBoundingClientRect().top - edge - clearance)));
   const stops = [0, ...headings, maximum].sort((a, b) => a - b);
   const next = direction > 0 ? stops.find((value) => value > current + 8)
     : stops.findLast((value) => value < current - 8);

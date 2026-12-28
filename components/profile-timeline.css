@@ -11,6 +11,7 @@
   overflow-y: auto !important;
   overflow-x: hidden !important;
   scroll-behavior: auto !important;
+  scroll-padding-top: 96px;
   scrollbar-gutter: stable;
   touch-action: pan-y;
 }
@@ -18,7 +19,7 @@
 .profile-live-board {
   position: relative;
   min-height: 100%;
-  padding: 0 clamp(24px, 5vw, 68px) 55px;
+  padding: 68px clamp(24px, 5vw, 68px) 55px;
   color: #292620;
   font-family: var(--sans);
   background:
@@ -29,32 +30,50 @@
   background-size: auto, 26px 26px, 26px 26px, auto;
 }
 
-.profile-playback-bar {
-  position: sticky;
-  top: 82px;
-  z-index: 30;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  min-height: 52px;
-  margin: 82px calc(-1 * clamp(24px, 5vw, 68px)) 0;
-  padding: 7px clamp(24px, 5vw, 68px);
-  background: linear-gradient(#f8f7f1 75%, rgba(248,247,241,.92));
-  border-bottom: 1px solid rgba(78,75,68,.12);
+/* Playback lives in the navbar. The board can scroll all the way to the top. */
+.profile-playback {
+  position: relative;
+  display: grid;
+  width: 128px;
+  min-height: 38px;
+  align-content: center;
+  justify-items: center;
+  gap: 3px;
+  padding-left: 20px;
+  color: #f3eada;
 }
-.profile-playback-count { margin-left: auto; color: #6a588c; font: 800 11px/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
 .profile-playback-control {
-  display: inline-flex; align-items: center; gap: 9px; flex: 0 0 auto;
-  padding: 8px 14px; border: 1.5px solid #6b548f; border-radius: 999px;
-  background: #eee7fb; color: #3e2d60;
-  font: 800 12px/1 var(--mono); cursor: pointer;
-  box-shadow: 2px 3px 0 #d3c4e8;
-  transition: translate .2s, box-shadow .2s;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: 800 11px/1.2 var(--mono);
 }
-.profile-playback-control:hover { translate: 0 -2px; box-shadow: 3px 5px 0 #d3c4e8; }
-.profile-playback-control:disabled { opacity: .45; cursor: default; translate: none; }
-.profile-playback-control:focus-visible,
+.profile-playback-control::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  border: 1px solid #dac5ff50;
+}
+.profile-playback-control span {
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  translate: 0 -50%;
+  color: #ddc8fc;
+  font-size: 14px;
+}
+.profile-playback-control:hover::after { background: #dcc3ff16; }
+.profile-playback-control:focus-visible { outline: none; }
+.profile-playback-control:focus-visible::after { outline: 2px solid #eac877; outline-offset: 2px; }
+.profile-playback-count {
+  color: #d9c7f2;
+  font: 700 9px/1 var(--mono);
+  white-space: nowrap;
+  pointer-events: none;
+}
 .profile-chit-toggle:focus-visible,
 .profile-note-detail:focus-visible,
 .profile-note-proof a:focus-visible { outline: 3px solid #2c7da6; outline-offset: 3px; }
@@ -66,7 +85,7 @@
   gap: clamp(22px, 5vw, 75px);
   align-items: start;
   min-height: 300px;
-  padding: 45px 0 62px;
+  padding: 30px 0 62px;
 }
 .profile-live-intro { min-width: 0; }
 .profile-kicker, .profile-instruction {
@@ -119,8 +138,6 @@
 .profile-branch-legend .profile-legend-ion { border-color: #7863ae; }
 .profile-branch-legend .profile-legend-boxy { border-color: #5c956b; }
 .profile-branch-legend small { color: #776d5d; font: 700 9px/1.3 var(--hand); }
-/* Keep the switch and playback controls clear of the floating site navigation. */
-.story-board-surface.profile-live-mounted { clip-path: inset(82px 0 0); }
 html[data-zoom-section="profile-board"] .furin-button:not(.is-sounding),
 html[data-zoom-section="profile-board"] .furin-button svg { display: none; }
 html[data-zoom-section="profile-board"] .furin-button.is-sounding {
@@ -281,13 +298,10 @@ html[data-zoom-section="profile-board"] .furin-sound-mark { top: 3px; right: 5px
 .profile-live-footnote { margin: 0; color: #74695f; text-align: center; font: 800 18px/1.2 var(--hand); transform: rotate(-2deg); }
 
 @media (max-width: 760px) {
-  /* Keep scrolled chits out of the dock clearance while the dock's side
-     gutters still show the board behind it. */
-  .story-board-surface.profile-live-mounted { clip-path: inset(72px 0 0); }
   .profile-live-board { padding-right: 18px; padding-left: 18px; }
-  .profile-playback-bar { top: 72px; margin: 72px -18px 0; padding: 7px 18px; gap: 6px; min-height: 49px; }
-  .profile-playback-count { font-size: 9px; }
-  .profile-playback-control { padding: 7px 11px; font-size: 11px; }
+  .profile-playback { min-height: 44px; }
+  .dock-journey:not([hidden]) ~ .resume-file { width: 185px; }
+  .dock-resume-anchor:has(.dock-journey:not([hidden])) .dock-map-trigger { width: auto; }
   .profile-live-header { grid-template-columns: minmax(0, 1fr) 102px; gap: 14px; min-height: 265px; padding: 31px 0 42px; }
   .profile-live-header h2 { font-size: clamp(32px, 8vw, 45px); }
   .profile-live-header p { font-size: 13px; }
@@ -299,8 +313,16 @@ html[data-zoom-section="profile-board"] .furin-sound-mark { top: 3px; right: 5px
   .profile-branch-legend span { font-size: 10px; }
   .profile-branch-legend small { flex-basis: 100%; }
 }
-@media (max-width: 519px) {
-  .profile-playback-count { display: none; }
+@media (max-width: 500px) {
+  .profile-playback { width: 78px; padding-left: 16px; }
+  .profile-playback-count span,
+  .dock-resume-anchor:has(.dock-journey:not([hidden])) .dock-map-trigger small { display: none; }
+  .profile-playback-control span { left: 6px; font-size: 12px; }
+}
+@media (max-width: 390px) {
+  .dock-journey:not([hidden]) ~ .resume-file { width: clamp(150px, calc(100vw - 182px), 185px); }
+  .dock-resume-anchor:has(.dock-journey:not([hidden])) .dock-map-trigger { gap: 5px; padding-inline: 6px; }
+  .dock-resume-anchor:has(.dock-journey:not([hidden])) .dock-map-glyph { display: none; }
 }
 @media (max-width: 620px) {
   .profile-timeline { padding-bottom: 24px; }
@@ -333,7 +355,6 @@ html[data-zoom-section="profile-board"] .furin-sound-mark { top: 3px; right: 5px
 }
 @media (max-width: 360px) {
   .profile-live-board { padding-right: 13px; padding-left: 13px; }
-  .profile-playback-bar { margin-inline: -13px; padding-inline: 10px; }
   .profile-live-header { grid-template-columns: minmax(0, 1fr) 82px; gap: 10px; min-height: 282px; }
   .profile-live-photo { width: 82px; }
   .profile-live-header h2 { font-size: 31px; }
@@ -349,6 +370,8 @@ html[data-zoom-section="profile-board"] .furin-sound-mark { top: 3px; right: 5px
   .profile-chit-aside { font-size: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .profile-playback { padding-left: 0; }
+  .profile-playback::before { content: "Journey"; font: 800 11px/1.2 var(--mono); }
   .profile-playback-control { display: none; }
   .profile-timeline-chit, .profile-doodle path, .profile-trail-branch,
   .profile-note-detail, .profile-playback-control { animation: none !important; transition: none !important; }

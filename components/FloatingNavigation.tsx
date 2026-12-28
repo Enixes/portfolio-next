@@ -108,6 +108,7 @@ export function FloatingNavigation() {
               <span aria-hidden="true">{open ? "−" : "+"}</span>
             </button>
           </div>
+          <div className="dock-journey" hidden={active !== "profile-board"} />
           <ResumeFieldFile />
           <FurinChime />
         </div>

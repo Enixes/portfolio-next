@@ -7,7 +7,6 @@ import { createPortal } from "react-dom";
 import { profileMilestones, type ProfileMilestone } from "@/data/profile-timeline";
 import { PROFILE_INTERRUPT_EVENT } from "./board-navigation";
 import { BoardEndCue } from "./BoardEndCue";
-import { ProfileSwitch } from "./ProfileSwitch";
 import "./profile-timeline.css";
 
 const last = profileMilestones.length - 1;
@@ -48,8 +47,15 @@ function ChitMedia({ item }: { item: ProfileMilestone }) {
   </span>;
 }
 
+function cardDestination(host: HTMLElement, card: HTMLElement) {
+  const clearance = parseFloat(getComputedStyle(host).scrollPaddingTop);
+  const top = host.scrollTop + card.getBoundingClientRect().top - host.getBoundingClientRect().top;
+  return Math.max(0, Math.min(host.scrollHeight - host.clientHeight, top - clearance));
+}
+
 export function ProfileLiveBoardPortal() {
   const [surface, setSurface] = useState<HTMLElement | null>(null);
+  const [dock, setDock] = useState<HTMLElement | null>(null);
   const [active, setActive] = useState(0);
   const [revealed, setRevealed] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -82,11 +88,7 @@ export function ProfileLiveBoardPortal() {
     const host = surfaceRef.current;
     const card = cards.current[index];
     if (!host || !card) return;
-    const barBottom = host.querySelector<HTMLElement>(".profile-playback-bar")?.getBoundingClientRect().bottom ?? 0;
-    const clearance = Math.max(window.innerWidth <= 760 ? 158 : 96,
-      barBottom - host.getBoundingClientRect().top + 24);
-    host.scrollTop = Math.max(0, Math.min(host.scrollHeight - host.clientHeight,
-      host.scrollTop + card.getBoundingClientRect().top - host.getBoundingClientRect().top - clearance));
+    host.scrollTop = cardDestination(host, card);
   }, []);
 
   useEffect(() => {
@@ -94,7 +96,10 @@ export function ProfileLiveBoardPortal() {
     if (!host) return;
     surfaceRef.current = host;
     host.classList.add("profile-live-mounted");
-    const frame = requestAnimationFrame(() => setSurface(host));
+    const frame = requestAnimationFrame(() => {
+      setDock(document.querySelector<HTMLElement>(".dock-journey"));
+      setSurface(host);
+    });
     return () => { cancelAnimationFrame(frame); host.classList.remove("profile-live-mounted"); surfaceRef.current = null; };
   }, []);
 
@@ -237,8 +242,7 @@ export function ProfileLiveBoardPortal() {
         const host = surfaceRef.current;
         const next = cards.current[current + 1];
         if (!host || !next || !playingNow.current) return;
-        const destination = Math.max(0, Math.min(host.scrollHeight - host.clientHeight,
-          host.scrollTop + next.getBoundingClientRect().top - host.getBoundingClientRect().top - host.clientHeight * .22));
+        const destination = cardDestination(host, next);
         tween.current = gsap.to(host, {
           scrollTop: destination, duration: .9, ease: "power2.inOut", onUpdate: updatePosition,
           onComplete: () => {
@@ -376,17 +380,21 @@ export function ProfileLiveBoardPortal() {
     setRevealed(revealedNow.current);
   };
 
+  const playbackAction = playing ? "Pause" : completed || active === last ? "Replay" : "Play";
   return surface && createPortal(<div className={`profile-live-board ${trail ? "has-trail" : ""}`} aria-label="Asu Singh career timeline">
-    <div className="profile-playback-bar">
-      <ProfileSwitch current="journey" />
-      <span className="profile-playback-count" aria-live="polite">{String(active + 1).padStart(2, "0")} / {String(profileMilestones.length).padStart(2, "0")} · {profileMilestones[active].year}</span>
+    {dock && createPortal(<div className="profile-playback">
       <button type="button" className="profile-playback-control" onClick={() => {
         if (playing) { explicitPause.current = true; stopPlayback(); }
         else play(completed || active === last);
-      }} aria-label={playing ? "Pause Profile story" : completed || active === last ? "Replay Profile story" : "Play Profile story"}>
-        <span aria-hidden="true">{playing ? "Ⅱ" : "▶"}</span> {playing ? "Pause" : completed || active === last ? "Replay" : "Play"}
+      }} aria-label={`${playbackAction} Journey`} title={`${playbackAction} Journey`}>
+        <span aria-hidden="true">{playing ? "Ⅱ" : playbackAction === "Replay" ? "↻" : "▶"}</span>
+        Journey
       </button>
-    </div>
+      <span className="profile-playback-count" aria-live="polite" aria-atomic="true">
+        {String(active + 1).padStart(2, "0")}/{profileMilestones.length}
+        <span> · {profileMilestones[active].year}</span>
+      </span>
+    </div>, dock)}
     <header className="profile-live-header">
       <div className="profile-live-intro">
         <span className="profile-kicker">Case board / 00 · the long view</span>

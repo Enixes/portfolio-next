@@ -70,6 +70,9 @@ test("the default journey and the static academic profile link to each other", a
   assert.match(home, /class="board-zone board-zone-profile" href="#profile-board"/);
   assert.doesNotMatch(home, /class="profile-zone-link"|chime\.svg/);
   assert.match(home, /id="profile-board-story-title"/);
+  const dock = home.match(/<div class="floating-dock">(.*?)<\/header>/s)?.[1] ?? "";
+  assert.match(dock, /class="dock-journey" hidden/);
+  assert.doesNotMatch(home, /profile-playback-bar/);
   const response = await render("/profile");
   assert.equal(response.status, 200);
   const profile = await response.text();

@@ -98,7 +98,9 @@ export function BoardScrollController() {
       if (!event.ctrlKey && Math.abs(event.deltaY) > Math.abs(event.deltaX)) onManualInput();
     };
     const onSettled = () => {
-      if (tween) return;
+      // A native fragment scroll can end during hydration, before the camera
+      // has visited the requested board. Preserve its hash until that frame.
+      if (initialFrame || tween) return;
       const index = currentIndex();
       const atBoard = Math.abs(window.scrollY - sectionTop(index)) <= 2;
       if (!atBoard && window.scrollY >= storyTop - 1) return;
@@ -238,6 +240,7 @@ export function BoardScrollController() {
     const originalRestoration = window.history.scrollRestoration;
     window.history.scrollRestoration = "manual";
     initialFrame = window.requestAnimationFrame(() => {
+      initialFrame = 0;
       const index = sectionIds.indexOf(window.location.hash.slice(1));
       if (index >= 0) navigate({ index, immediate: true, reset: true });
       else render();
