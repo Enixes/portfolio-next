@@ -16,14 +16,14 @@ html:has(.academic-profile) { scroll-behavior: auto; }
 .academic-sheet { max-width: 1100px; margin: auto; padding: 24px 5% 58px; box-sizing: content-box; }
 .academic-sheet :is(h1,h2,h3,p,figure,ol,dl,dd) { margin: 0; }
 .academic-sheet [id] { scroll-margin-top: 24px; }
-.academic-nav, .academic-sheet header, .academic-links, .academic-index, .academic-nav > a {
+.academic-nav, .academic-sheet header, .academic-links, .academic-index {
   display: flex;
   align-items: center;
   gap: 14px;
   flex-wrap: wrap;
 }
 .academic-nav, .academic-index, .academic-sheet footer { justify-content: space-between; }
-.academic-nav > a { color: #23594f; font: 800 18px/1 var(--hand); gap: 10px; }
+.academic-nav > a { color: #23594f; font: 800 18px/1 var(--hand); }
 .academic-sheet header { padding: 43px 15px 36px; gap: 46px; }
 .academic-sheet figure {
   position: relative;
@@ -161,7 +161,7 @@ html:has(.academic-profile) { scroll-behavior: auto; }
 }
 @media (max-width: 740px) {
   .academic-nav { gap: 6px; }
-  .academic-nav > a span { display: none; }
+  .academic-nav > a { font-size: clamp(14px, 4vw, 18px); }
   .academic-sheet header { display: grid; grid-template-columns: 1fr 26%; gap: 16px 10px; }
   .academic-sheet header > div { display: contents; }
   .academic-sheet header .academic-meta { align-self: end; font-size: 10px; }

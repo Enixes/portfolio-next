@@ -1,12 +1,10 @@
 import Link from "next/link";
 import "./profile-switch.css";
 
-export function ProfileSwitch({ current }: { current: "landing" | "journey" | "academic" }) {
+export function ProfileSwitch({ current }: { current: "journey" | "academic" }) {
   return (
     <nav className="profile-switch" aria-label="Profile view">
-      {current === "landing" ? (
-        <a href="#profile-board">Journey</a>
-      ) : current === "journey" ? (
+      {current === "journey" ? (
         <span aria-current="page">Journey</span>
       ) : (
         <Link href="/#profile-board">Journey</Link>

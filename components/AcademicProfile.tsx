@@ -12,10 +12,7 @@ export function AcademicProfile() {
     <div className="academic-profile">
       <div className="academic-sheet" id="profile-top">
         <div className="academic-nav">
-          <Link href="/" aria-label="Back to portfolio">
-            <Image src="/chime.svg" alt="" width={36} height={36} />
-            <span>← Portfolio</span>
-          </Link>
+          <Link href="/">← Portfolio</Link>
           <ProfileSwitch current="academic" />
         </div>
         <header>

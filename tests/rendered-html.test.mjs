@@ -59,11 +59,17 @@ test("keeps the board story and expandable case content grounded", async () => {
 
 test("the default journey and the static academic profile link to each other", async () => {
   const home = await (await render()).text();
-  assert.match(home, /href="\/profile"[^>]*>Academic profile/);
+  const resume = home.match(/<nav class="resume-file"[^>]*>(.*?)<\/nav>/s)?.[1] ?? "";
+  assert.match(resume, /href="https:\/\/drive\.google\.com[^"]+"[^>]*>Résumé/);
+  assert.match(resume, /href="\/profile"[^>]*>Academic CV<\/a>/);
+  for (const name of ["dock-links", "dock-paper-map"]) {
+    const menu = home.match(new RegExp('<nav [^>]*class="' + name + '"[^>]*>(.*?)</nav>', "s"))?.[1];
+    assert.ok(menu);
+    assert.doesNotMatch(menu, /href="\/profile"/);
+  }
+  assert.match(home, /class="board-zone board-zone-profile" href="#profile-board"/);
+  assert.doesNotMatch(home, /class="profile-zone-link"|chime\.svg/);
   assert.match(home, /id="profile-board-story-title"/);
-  const profileLinks = home.match(/<nav class="profile-switch"[^>]*>(.*?)<\/nav>/s)?.[1] ?? "";
-  assert.match(profileLinks, /href="#profile-board"[^>]*>Journey<\/a>/);
-  assert.match(profileLinks, /href="\/profile"[^>]*>Academic profile<\/a>/);
   const response = await render("/profile");
   assert.equal(response.status, 200);
   const profile = await response.text();
@@ -83,7 +89,7 @@ test("the default journey and the static academic profile link to each other", a
   for (const id of ["research", "experience", "awards", "skills", "activities"]) {
     assert.ok(profile.includes(`href="#${id}"`) && profile.includes(`id="${id}"`), id);
   }
-  for (const page of [home, profile]) assert.match(page, /src="\/chime\.svg"/);
+  assert.doesNotMatch(profile, /chime\.svg/);
   assert.doesNotMatch(profile, /war-room-intro|data-board-panel|profile-playback-control|profile-chit-toggle/);
 });
 
