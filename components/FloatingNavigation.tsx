@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { cv } from "@/data/cv";
+import { BreezeController } from "./BreezeController";
 import { FurinChime } from "@/components/FurinChime";
 
 const destinations = [
@@ -29,9 +30,16 @@ function ResumeFieldFile() {
   );
 }
 
-export function FloatingNavigation({ standaloneProfile = false }: { standaloneProfile?: boolean }) {
-  const [active, setActive] = useState(standaloneProfile ? "profile-board" : "top");
-  const destination = (href: string) => standaloneProfile ? (href === "#profile-board" ? "#profile-top" : "/" + href) : href;
+type StandaloneBoard = "profile-board" | "blog-board";
+
+export function FloatingNavigation({ standalone }: { standalone?: StandaloneBoard }) {
+  const [active, setActive] = useState<string>(standalone ?? "top");
+  const destination = (href: string) => {
+    if (!standalone) return href;
+    if (href === "#blog-board" && standalone === "blog-board") return "/field-notes";
+    if (href === "#profile-board" && standalone === "profile-board") return "#profile-top";
+    return "/" + href;
+  };
   const [open, setOpen] = useState(false);
   const [marker, setMarker] = useState({ x: 0, width: 0 });
   const linksRef = useRef<HTMLDivElement>(null);
@@ -39,7 +47,7 @@ export function FloatingNavigation({ standaloneProfile = false }: { standalonePr
   const triggerRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    if (standaloneProfile) return;
+    if (standalone) return;
     const root = document.documentElement;
     const update = () => setActive(root.dataset.boardEntered === "true" && root.dataset.zoomSection
       ? root.dataset.zoomSection : "top");
@@ -47,7 +55,7 @@ export function FloatingNavigation({ standaloneProfile = false }: { standalonePr
     const observer = new MutationObserver(update);
     observer.observe(root, { attributes: true, attributeFilter: ["data-board-entered", "data-zoom-section"] });
     return () => observer.disconnect();
-  }, [standaloneProfile]);
+  }, [standalone]);
 
   useEffect(() => {
     const track = linksRef.current;
@@ -82,7 +90,8 @@ export function FloatingNavigation({ standaloneProfile = false }: { standalonePr
   const activeLabel = destinations.find((item) => item.id === active)?.label ?? "Board";
 
   return (
-    <header className="preview-header floating-header" aria-label="Primary navigation">
+    <header className="preview-header floating-header" data-standalone={standalone} aria-label="Primary navigation">
+      <BreezeController />
       <div className="floating-dock" ref={shellRef}>
         <a className="preview-brand dock-brand" href={destination("#top")} aria-label="Asu Singh, home">
           <span aria-hidden="true" /> ASU <span className="dock-brand-slash">/</span> SYSTEMS
@@ -109,7 +118,7 @@ export function FloatingNavigation({ standaloneProfile = false }: { standalonePr
               <span aria-hidden="true">{open ? "−" : "+"}</span>
             </button>
           </div>
-          {!standaloneProfile && <div className="dock-journey" hidden={active !== "profile-board"} />}
+          {!standalone && <div className="dock-journey" hidden={active !== "profile-board"} />}
           <ResumeFieldFile />
           <FurinChime />
         </div>

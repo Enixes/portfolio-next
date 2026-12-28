@@ -2,7 +2,6 @@ import { AcademicProfile } from "./AcademicProfile";
 import { ProfileBoard } from "./ProfileBoard";
 import { tailCacheStatus } from "@/data/tailcache";
 import { FieldNotesBoard } from "./FieldNotesBoard";
-import { BreezeController } from "@/components/BreezeController";
 import { BoardScrollController } from "@/components/BoardScrollController";
 import { FloatingNavigation } from "@/components/FloatingNavigation";
 import { ContactBoard } from "@/components/ContactBoard";
@@ -68,7 +67,6 @@ const sectionBoards = [
 export function HeroPreview() {
   return (
     <main id="top" className="portfolio-preview">
-      <BreezeController />
       <BoardScrollController />
       <HeroChitExperience />
 

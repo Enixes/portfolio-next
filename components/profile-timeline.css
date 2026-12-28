@@ -142,15 +142,6 @@
 .profile-branch-legend .profile-legend-ion { border-color: #7863ae; }
 .profile-branch-legend .profile-legend-boxy { border-color: #5c956b; }
 .profile-branch-legend small { color: #776d5d; font: 700 9px/1.3 var(--hand); }
-html[data-zoom-section="profile-board"] .furin-button:not(.is-sounding),
-html[data-zoom-section="profile-board"] .furin-button svg { display: none; }
-html[data-zoom-section="profile-board"] .furin-button.is-sounding {
-  width: 32px;
-  height: 32px;
-  top: 100%;
-  right: 0;
-}
-html[data-zoom-section="profile-board"] .furin-sound-mark { top: 3px; right: 5px; }
 
 .profile-timeline { position: relative; padding: 0 0 66px; isolation: isolate; }
 .profile-trail-svg { position: absolute; z-index: 0; inset: 0; overflow: visible; pointer-events: none; }

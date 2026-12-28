@@ -1,5 +1,3 @@
-.profile-standalone .floating-header { animation: none; }
-.profile-standalone .furin-button { display: none; }
 .profile-standalone .academic-sheet [id] { scroll-margin-top: 96px; }
 .profile-standalone .academic-sheet, .profile-live-mounted .academic-sheet { padding-top: 74px; }
 

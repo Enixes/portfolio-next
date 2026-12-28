@@ -11,6 +11,11 @@ async function render(path = "/") {
   }, { waitUntil() {}, passThroughOnException() {} });
 }
 
+function assertChime(html) {
+  assert.equal((html.match(/class="furin-button"/g) ?? []).length, 1);
+  assert.match(html, /<header class="preview-header floating-header"[^>]*>.*?class="furin-button"[^>]*aria-pressed="false".*?class="furin-bell"/s);
+}
+
 test("renders the afternoon board, contact channels, and section routes", async () => {
   const response = await render();
   assert.equal(response.status, 200);
@@ -83,6 +88,7 @@ test("the full profile is the default board and Journey is opt-in on both routes
   assert.match(profile, /class="floating-dock"/);
   assert.match(profile, /href="\/#work-board"/);
   for (const page of [home, profile]) {
+    assertChime(page);
     assert.match(page, /Watch Journey/);
     assert.doesNotMatch(page, /profile-chit-toggle|class="academic-nav"/);
     assert.equal((page.match(/<dialog class="profile-photo-view"/g) ?? []).length, 3);
@@ -109,6 +115,7 @@ test("each linked TailCache milestone renders an article at its own URL", async 
   const paths = new Set(Array.from(home.matchAll(/href="(\/field-notes\/tailcache\/[^"]+)"/g), match => match[1]));
   assert.equal(paths.size, 6);
   const archive = await (await render("/field-notes")).text();
+  assertChime(archive);
   assert.match(archive, /<h1[^>]*>Field Notes<\/h1>/);
   const dates = [...archive.matchAll(/<time dateTime="([^"]+)"/gi)].map(match => match[1]);
   assert.deepEqual(dates, ["2026-06-05", "2026-08-15", "2026-09-05", "2026-09-19", "2026-11-10", "2026-11-23"]);
@@ -117,6 +124,7 @@ test("each linked TailCache milestone renders an article at its own URL", async 
     assert.equal(response.status, 200);
     const html = await response.text();
     assert.match(html, /<h1[^>]*>[^<]+<\/h1>/);
+    assertChime(html);
     assert.match(html, /From the lab notebook/);
     assert.match(html, /aria-label="Series navigation"/);
     assert.match(html, /href="\/field-notes"/);

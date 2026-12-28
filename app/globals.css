@@ -1818,6 +1818,7 @@ html[data-board-entered="true"] .preview-header.floating-header {
   pointer-events: none;
   transform: translateX(-50%);
 }
+.floating-header[data-standalone] { animation: none; }
 .floating-dock {
   position: relative;
   display: flex;
@@ -2198,6 +2199,7 @@ html[data-zoom-section="contact-board"] .contact-sketch-dot { animation: contact
   .dock-map-glyph { color: #e1bd79; font-size: 19px; }
   .dock-paper-map:not([hidden]) {
     position: absolute;
+    z-index: 5;
     top: calc(100% + 10px);
     left: 0;
     display: grid;
@@ -2502,6 +2504,23 @@ html,body,.portfolio-preview,.board-scroll-story,.board-scroll-sticky { backgrou
 @keyframes room-shadow-shift { 0%,100% { transform: translateX(0); opacity: .35; } 45% { transform: translateX(28px); opacity: .55; } }
 @keyframes room-sun-shift { 0%,100% { transform: translateX(0); opacity: .45; } 45% { transform: translateX(10px); opacity: .65; } }
 @keyframes room-mote-drift { 0% { transform: translate(0,0); opacity: 0; } 35% { opacity: .7; } 100% { transform: translate(12px,-24px); opacity: 0; } }
+
+@media (min-width: 1241px) {
+  :is(.floating-header[data-standalone="profile-board"], html[data-zoom-section="profile-board"]) .furin-button { right: 68px; }
+}
+/* Shorten the hanging strip where it would cover the portrait or reading links. */
+@media (max-width: 1240px) {
+  :is(.floating-header[data-standalone], html[data-zoom-section="profile-board"], html[data-zoom-section="blog-board"]) .furin-button {
+    height: 48px;
+    width: 42px;
+    top: calc(100% + 1px);
+    right: 0;
+    & .furin-sound-mark { top: 18px; right: 0; }
+  }
+}
+@media print {
+  .floating-header[data-standalone] { display: none; }
+}
 
 /* Keep the hanging strip away from content when a board arrives. */
 @media (max-width: 760px) {

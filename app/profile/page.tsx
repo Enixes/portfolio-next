@@ -14,5 +14,5 @@ export const metadata: Metadata = {
 };
 
 export default function ProfilePage() {
-  return <main className="profile-standalone"><FloatingNavigation standaloneProfile /><AcademicProfile /></main>;
+  return <main className="profile-standalone"><FloatingNavigation standalone="profile-board" /><AcademicProfile /></main>;
 }

@@ -71,7 +71,7 @@
 .tc-turn { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 15px; padding-top: 16px; border-top: 1px solid var(--tc-rule); }
 .tc-turn a { max-width: 27ch; font: 700 16px/1.4 Georgia, serif; }
 .tc-turn small { display: block; color: var(--tc-rust); margin-bottom: 4px; }
-.tc-bookmark { position: sticky; top: 18px; padding: 0 4px; }
+.tc-bookmark { position: sticky; top: 92px; padding: 0 4px; }
 .tc-bookmark h2 { font-size: 22px; margin: 12px 0; }
 .tc-bookmark ol { padding-left: 1.6em; font: 15px/1.45 var(--sans); list-style-type: decimal-leading-zero; }
 .tc-bookmark li { padding: 6px 0 6px 3px; }
@@ -96,5 +96,6 @@
 }
 
 .tc-archive .tc-host, .tc-archive .tc-board { height: auto; overflow: visible; }
-.tc-archive .tc-board { min-height: 100svh; }
+.tc-archive .tc-board { min-height: 100svh; padding-top: 112px; }
+.tc-reader { padding-top: 104px; }
 .tc-home { display: inline-block; margin-top: 24px; color: var(--tc-teal); text-decoration: underline; }
