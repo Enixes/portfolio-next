@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { FloatingNavigation } from "@/components/FloatingNavigation";
 import { AcademicProfile } from "@/components/AcademicProfile";
 
 const title = "Asu Singh — Academic profile";
@@ -13,5 +14,5 @@ export const metadata: Metadata = {
 };
 
 export default function ProfilePage() {
-  return <main><AcademicProfile /></main>;
+  return <main className="profile-standalone"><FloatingNavigation standaloneProfile /><AcademicProfile /></main>;
 }

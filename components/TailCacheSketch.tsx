@@ -16,7 +16,7 @@ export function TailCacheSketch() {
         <path fill="#7daba1" d="M151 21c30 1 52 27 48 53-3 29-27 48-56 46-26-2-47-22-47-49 0-30 24-52 55-50Z" />
         <path fill="#fff4d2" d="M147 27c26-1 45 20 44 43-1 26-22 43-46 42-26 0-44-20-43-44 1-23 20-40 45-41Z" />
         <path strokeWidth="2" d="m147 33-1 7m25 2-4 5m15 19-7 1m-2 27-5-5m-24 15 1-7m-25-4 5-6m-16-19 7 1m8-23 5 5" />
-        <path stroke="#a74534" strokeWidth="3.8" d="m138 83 29-37" />
+        <path className="tc-hand" stroke="#a74534" strokeWidth="3.8" d="m138 83 29-37" />
         <circle cx="147" cy="71" r="4.5" fill="#344942" />
       </g>
       <g stroke="#aa4933" strokeWidth="2"><path d="m55 42-9-8m20 3-4-12m-17 31-14-2M207 69q25-9 35 4m-7-12 8 13-15-1" /></g>

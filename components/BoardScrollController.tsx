@@ -35,7 +35,9 @@ export function BoardScrollController() {
     let overlay: HTMLElement | null = null;
     let targetIndex = 0;
     let lastIndex = 0;
-    let profileVisited = false;
+    const boardIndex = (hash: string) => hash === "#journey" ? 0 : sectionIds.indexOf(hash.slice(1));
+    const boardHash = (index: number) => index === 0 && root.dataset.profileView === "journey"
+      ? "#journey" : "#" + sectionIds[index];
     const intro = document.querySelector<HTMLElement>(".war-room-intro");
     let introTimer = 0;
 
@@ -63,6 +65,13 @@ export function BoardScrollController() {
       const activeId = sectionIds[index];
       const entered = String(inside || Boolean(overlay));
       const section = inside ? activeId : "";
+      if (section !== "profile-board" && !root.dataset.boardNavigating && root.dataset.profileView) {
+        if (root.dataset.profileView === "journey") {
+          const surface = boardSurface(panels[0]);
+          if (surface) surface.scrollTop = 0;
+        }
+        delete root.dataset.profileView;
+      }
       if (root.dataset.boardEntered === entered && root.dataset.zoomSection === section) return;
       root.dataset.boardEntered = entered;
       root.dataset.zoomSection = section;
@@ -104,8 +113,7 @@ export function BoardScrollController() {
       const index = currentIndex();
       const atBoard = Math.abs(window.scrollY - sectionTop(index)) <= 2;
       if (!atBoard && window.scrollY >= storyTop - 1) return;
-      const hash = atBoard ? "#" + sectionIds[index] : "#top";
-      if (atBoard && index === 0) profileVisited = true;
+      const hash = atBoard ? boardHash(index) : "#top";
       if (window.location.hash !== hash) window.history.replaceState(window.history.state, "", hash);
     };
 
@@ -124,11 +132,11 @@ export function BoardScrollController() {
       root.dataset.boardNavigating = "true";
       root.dataset.boardDestination = String(index);
       root.style.scrollBehavior = "auto";
-      // Profile keeps its place after its first visit so its story can resume.
-      // The other boards continue to arrive at their headers.
+      if (index === 0) {
+        root.dataset.profileView = window.location.hash === "#journey" ? "journey" : "full";
+      }
       const surface = toHero ? null : boardSurface(panels[index]);
-      if (surface && (index !== 0 || !profileVisited) &&
-          (options.reset || index !== previous || fromHero)) surface.scrollTop = 0;
+      if (surface && (options.reset || index !== previous || fromHero)) surface.scrollTop = 0;
       const destination = toHero ? 0 : sectionTop(index);
       const finish = () => {
         tween = null;
@@ -137,10 +145,9 @@ export function BoardScrollController() {
         overlay = null;
         delete root.dataset.boardNavigating;
         delete root.dataset.boardDestination;
-        window.history.replaceState(null, "", toHero ? "#top" : "#" + sectionIds[index]);
+        window.history.replaceState(null, "", toHero ? "#top" : boardHash(index));
         if (toHero) document.querySelector<HTMLElement>(".preview-brand")?.focus({ preventScroll: true });
         else panels[options.index]?.focus({ preventScroll: true });
-        if (index === 0) profileVisited = true;
         render();
       };
       if (options.immediate || reducedMotion.matches) {
@@ -199,9 +206,10 @@ export function BoardScrollController() {
     const onRequest = (event: Event) => navigate((event as CustomEvent<BoardNavigation>).detail);
     const onClick = (event: MouseEvent) => {
       if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      const link = (event.target as Element | null)?.closest<HTMLAnchorElement>('a[href^="#"]');
+      const link = (event.target as Element | null)?.closest<HTMLAnchorElement>('a[href^="#"], .resume-file a[href="/profile"]');
       if (!link) return;
-      const index = sectionIds.indexOf(link.hash.slice(1));
+      const hash = link.hash || "#profile-board";
+      const index = boardIndex(hash);
       if (index < 0) {
         if (link.hash === "#top") {
           event.preventDefault();
@@ -211,11 +219,11 @@ export function BoardScrollController() {
         return;
       }
       event.preventDefault();
-      if (window.location.hash !== link.hash) window.history.pushState(null, "", link.hash);
-      navigate({ index, reset: true });
+      if (window.location.hash !== hash) window.history.pushState(null, "", hash);
+      navigate({ index, reset: true, immediate: index === 0 && root.dataset.zoomSection === "profile-board" });
     };
     const onHistory = () => {
-      const index = sectionIds.indexOf(window.location.hash.slice(1));
+      const index = boardIndex(window.location.hash);
       if (index >= 0) navigate({ index, immediate: true, reset: true });
       else {
         if (!window.location.hash || window.location.hash === "#top") navigate({ index: -1, immediate: true });
@@ -232,7 +240,7 @@ export function BoardScrollController() {
 
     measure();
     if (reducedMotion.matches || window.scrollY >= storyTop - 1 ||
-        sectionIds.includes(window.location.hash.slice(1))) completeIntro();
+        boardIndex(window.location.hash) >= 0) completeIntro();
     else {
       intro?.addEventListener("animationend", onIntroEnd);
       introTimer = window.setTimeout(completeIntro, 3600);
@@ -241,7 +249,7 @@ export function BoardScrollController() {
     window.history.scrollRestoration = "manual";
     initialFrame = window.requestAnimationFrame(() => {
       initialFrame = 0;
-      const index = sectionIds.indexOf(window.location.hash.slice(1));
+      const index = boardIndex(window.location.hash);
       if (index >= 0) navigate({ index, immediate: true, reset: true });
       else render();
     });
@@ -256,6 +264,7 @@ export function BoardScrollController() {
     window.addEventListener("resize", onResize);
     return () => {
       clearNavigation();
+      delete root.dataset.profileView;
       window.history.scrollRestoration = originalRestoration;
       root.style.scrollBehavior = originalScrollBehavior;
       window.cancelAnimationFrame(frame);

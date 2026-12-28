@@ -30,6 +30,10 @@
   background-size: auto, 26px 26px, 26px 26px, auto;
 }
 
+.dock-journey:empty { display: none; }
+.journey-return { width: fit-content; border-bottom: 1px dashed; padding-bottom: 5px; }
+.journey-return:hover { color: #9b352e; }
+
 /* Playback lives in the navbar. The board can scroll all the way to the top. */
 .profile-playback {
   position: relative;
@@ -300,8 +304,8 @@ html[data-zoom-section="profile-board"] .furin-sound-mark { top: 3px; right: 5px
 @media (max-width: 760px) {
   .profile-live-board { padding-right: 18px; padding-left: 18px; }
   .profile-playback { min-height: 44px; }
-  .dock-journey:not([hidden]) ~ .resume-file { width: 185px; }
-  .dock-resume-anchor:has(.dock-journey:not([hidden])) .dock-map-trigger { width: auto; }
+  .dock-journey:not([hidden]):not(:empty) ~ .resume-file { width: 185px; }
+  .dock-resume-anchor:has(.dock-journey:not([hidden]):not(:empty)) .dock-map-trigger { width: auto; }
   .profile-live-header { grid-template-columns: minmax(0, 1fr) 102px; gap: 14px; min-height: 265px; padding: 31px 0 42px; }
   .profile-live-header h2 { font-size: clamp(32px, 8vw, 45px); }
   .profile-live-header p { font-size: 13px; }
@@ -316,13 +320,13 @@ html[data-zoom-section="profile-board"] .furin-sound-mark { top: 3px; right: 5px
 @media (max-width: 500px) {
   .profile-playback { width: 78px; padding-left: 16px; }
   .profile-playback-count span,
-  .dock-resume-anchor:has(.dock-journey:not([hidden])) .dock-map-trigger small { display: none; }
+  .dock-resume-anchor:has(.dock-journey:not([hidden]):not(:empty)) .dock-map-trigger small { display: none; }
   .profile-playback-control span { left: 6px; font-size: 12px; }
 }
 @media (max-width: 390px) {
-  .dock-journey:not([hidden]) ~ .resume-file { width: clamp(150px, calc(100vw - 182px), 185px); }
-  .dock-resume-anchor:has(.dock-journey:not([hidden])) .dock-map-trigger { gap: 5px; padding-inline: 6px; }
-  .dock-resume-anchor:has(.dock-journey:not([hidden])) .dock-map-glyph { display: none; }
+  .dock-journey:not([hidden]):not(:empty) ~ .resume-file { width: clamp(150px, calc(100vw - 182px), 185px); }
+  .dock-resume-anchor:has(.dock-journey:not([hidden]):not(:empty)) .dock-map-trigger { gap: 5px; padding-inline: 6px; }
+  .dock-resume-anchor:has(.dock-journey:not([hidden]):not(:empty)) .dock-map-glyph { display: none; }
 }
 @media (max-width: 620px) {
   .profile-timeline { padding-bottom: 24px; }

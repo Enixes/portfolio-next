@@ -1,3 +1,5 @@
+import { AcademicProfile } from "./AcademicProfile";
+import { ProfileBoard } from "./ProfileBoard";
 import { tailCacheStatus } from "@/data/tailcache";
 import { FieldNotesBoard } from "./FieldNotesBoard";
 import { BreezeController } from "@/components/BreezeController";
@@ -15,14 +17,7 @@ const sectionBoards = [
     id: "profile-board",
     number: "00",
     marker: "purple",
-    eyebrow: "Profile / System Owner",
-    title: "Engineer behind the board",
-    summary: "A senior software engineer focused on making complex production systems understandable, recoverable, and fast.",
-    cards: [
-      ["Core craft", "Backend systems", "Java, concurrency, distributed workflows, and performance-sensitive services.", null],
-      ["Operating principle", "Trace the evidence", "Start with observable behavior, follow the failure path, and measure the recovery.", null],
-      ["Current direction", "Agentic AI", "Building useful agents with production-grade constraints, tooling, and guardrails.", null],
-    ],
+    cards: [],
   },
   {
     id: "work-board",
@@ -446,7 +441,9 @@ export function HeroPreview() {
                 aria-labelledby={`${section.id}-story-title`}
               >
                 <div className="story-board-frame">
-                  {section.id === "blog-board" ? <FieldNotesBoard /> : <div className="story-board-surface">
+                  {section.id === "profile-board" ? (
+                    <ProfileBoard><AcademicProfile embedded /></ProfileBoard>
+                  ) : section.id === "blog-board" ? <FieldNotesBoard /> : <div className="story-board-surface">
                     <p className="story-board-index">Case board / {section.number}</p>
                     <header className="story-board-header">
                       <span>{section.eyebrow}</span>

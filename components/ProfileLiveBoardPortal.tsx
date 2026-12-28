@@ -95,12 +95,11 @@ export function ProfileLiveBoardPortal() {
     const host = document.getElementById("profile-board-story-title")?.closest<HTMLElement>(".story-board-surface");
     if (!host) return;
     surfaceRef.current = host;
-    host.classList.add("profile-live-mounted");
     const frame = requestAnimationFrame(() => {
       setDock(document.querySelector<HTMLElement>(".dock-journey"));
       setSurface(host);
     });
-    return () => { cancelAnimationFrame(frame); host.classList.remove("profile-live-mounted"); surfaceRef.current = null; };
+    return () => { cancelAnimationFrame(frame); surfaceRef.current = null; };
   }, []);
 
   const updatePosition = useCallback(() => {
@@ -397,7 +396,7 @@ export function ProfileLiveBoardPortal() {
     </div>, dock)}
     <header className="profile-live-header">
       <div className="profile-live-intro">
-        <span className="profile-kicker">Case board / 00 · the long view</span>
+        <a className="profile-kicker journey-return" href="#profile-board">← Full profile</a>
         <h2>A trail of things<br /><em>made real.</em></h2>
         <p>From a first homemade editor to trading systems, research, and tools still in progress. Follow the red thread, or take the wheel.</p>
         <span className="profile-instruction">Scroll to explore · tap a pinned note to unfold it ↘</span>

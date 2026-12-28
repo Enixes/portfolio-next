@@ -3,34 +3,47 @@ import Link from "next/link";
 import { cv } from "@/data/cv";
 import { profileMilestones } from "@/data/profile-timeline";
 import { tailCachePublication } from "@/data/tailcache";
-import { ProfileSwitch } from "./ProfileSwitch";
+import { ProfilePaper, ProfilePhoto } from "./ProfilePaper";
+import { BoardEndCue } from "./BoardEndCue";
 import { TailCacheSketch } from "./TailCacheSketch";
 import "./academic-profile.css";
 
-export function AcademicProfile() {
+export function AcademicProfile({ embedded = false }: { embedded?: boolean }) {
+  const journey = embedded ? "#journey" : "/#journey";
+  const Name = embedded ? "h2" : "h1";
   return (
-    <div className="academic-profile">
-      <div className="academic-sheet" id="profile-top">
-        <div className="academic-nav">
-          <Link href="/">← Portfolio</Link>
-          <ProfileSwitch current="academic" />
-        </div>
+    <ProfilePaper>
+      <div className="academic-sheet" id="profile-top" tabIndex={-1}>
         <header>
-          <figure>
+          <figure className="profile-portrait">
             <Image src="/profile/asu-portrait-cutout.png" alt="" width={176} height={176}
               sizes="(max-width: 740px) 95px, 176px" loading="eager" />
+            <figcaption>Asu Singh · Noida, India</figcaption>
+            <svg viewBox="0 0 64 60" aria-hidden="true">
+              <path pathLength="1" d="M8 26 14 5 M22 33 44 12 M30 47 56 41" />
+            </svg>
           </figure>
           <div>
-            <span className="academic-meta">Case board / 00 · Academic profile</span>
-            <h1>{cv.name}</h1>
-            <p>I’m a senior software engineer at ION Group. I’ve spent six years building trading systems. My research spans Java cache performance and machine learning for medical imaging.</p>
-            <address className="academic-links">
-              <a href={`mailto:${cv.email}`}>Email</a>
-              <a href={cv.resumeUrl}>Résumé</a>
-              <a href="https://orcid.org/0000-0001-6791-522X">ORCID</a>
-              <a href={cv.github}>GitHub</a>
-              <a href={cv.linkedin}>LinkedIn</a>
-            </address>
+            <span className="academic-meta">Case board / 00 · Profile</span>
+            <Name className="profile-name">{cv.name}</Name>
+            <p>I’m a senior software engineer at ION Group with six years of experience building trading systems. I research Java cache performance and machine learning for medical imaging.</p>
+            <div className="profile-actions">
+              <a className="journey-start" href={journey}>
+                <svg viewBox="0 0 64 30" aria-hidden="true">
+                  <path pathLength="1" d="M4 21C16 22 12 4 27 7S39 33 59 9" />
+                  <circle cx="5" cy="21" r="3" /><circle cx="27" cy="7" r="3" /><circle cx="45" cy="21" r="3" />
+                  <path d="m49 10 11-3-1 11" />
+                </svg>
+                Watch Journey
+              </a>
+              <address className="academic-links">
+                <a href={`mailto:${cv.email}`}>Email</a>
+                <a href={cv.resumeUrl}>Résumé</a>
+                <a href="https://orcid.org/0000-0001-6791-522X">ORCID</a>
+                <a href={cv.github}>GitHub</a>
+                <a href={cv.linkedin}>LinkedIn</a>
+              </address>
+            </div>
           </div>
         </header>
         <nav aria-label="Academic sections" className="academic-index">
@@ -40,12 +53,12 @@ export function AcademicProfile() {
           <a href="#skills">Skills</a>
           <a href="#activities">Activities</a>
         </nav>
-        <div className="academic-spread" id="research">
+        <div className="academic-spread" id="research" tabIndex={-1}>
           <aside>
             <h2>Current research question</h2>
             <p>When write patterns change, can a Java cache move entries on or off the heap fast enough to meet its latency target?</p>
             <TailCacheSketch />
-            <div className="academic-links"><Link href="/field-notes">Read my field notes ↗</Link></div>
+            <div className="academic-links">{embedded ? <a href="#blog-board">Read my field notes ↗</a> : <Link href="/field-notes">Read my field notes ↗</Link>}</div>
           </aside>
           <section>
             <h2>Publications &amp; preprints</h2>
@@ -71,7 +84,7 @@ export function AcademicProfile() {
             </article>
           </section>
         </div>
-        <section className="academic-history" id="experience">
+        <section className="academic-history" id="experience" tabIndex={-1}>
           <h2>Education &amp; experience</h2>
           <ol>
             {profileMilestones.map(({ id, academic }) => academic && (
@@ -88,7 +101,7 @@ export function AcademicProfile() {
             ))}
           </ol>
         </section>
-        <section id="awards">
+        <section id="awards" tabIndex={-1}>
           <h2>Awards &amp; distinctions</h2>
           <div className="academic-awards">
             <dl>
@@ -98,24 +111,21 @@ export function AcademicProfile() {
             </dl>
             <div className="academic-photos">
               {profileMilestones.map(({ id, preview }) => preview && ["recognition", "football", "ionathon"].includes(id) && (
-                <figure key={id}>
-                  <Image src={preview.src} alt={preview.alt} width={320} height={205} sizes="(max-width: 740px) 30vw, 240px" />
-                  <figcaption>{preview.caption}</figcaption>
-                </figure>
+                <ProfilePhoto key={id} {...preview} />
               ))}
             </div>
           </div>
         </section>
         <div className="academic-spread academic-closing">
-          <section id="skills">
+          <section id="skills" tabIndex={-1}>
             <h2>Technical skills</h2>
             <dl>
               {cv.academicSkills.map(({ category, items }) => (
-                <div key={category}><dt>{category}</dt><dd>{items.join(", ")}</dd></div>
+                <div key={category}><dt>{category}</dt><dd>{items.map(item => <span key={item}>{item}</span>)}</dd></div>
               ))}
             </dl>
           </section>
-          <section id="activities">
+          <section id="activities" tabIndex={-1}>
             <h2>Activities</h2>
             <article>
               <h3>ION Football Community</h3>
@@ -128,10 +138,11 @@ export function AcademicProfile() {
           </section>
         </div>
         <footer className="academic-links">
-          <Link href="/#profile-board">See the Journey ↗</Link>
+          <a href={journey}>Watch Journey ↗</a>
           <a href="#profile-top">Back to top ↑</a>
         </footer>
       </div>
-    </div>
+      {embedded && <BoardEndCue from="profile" />}
+    </ProfilePaper>
   );
 }

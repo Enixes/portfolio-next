@@ -120,7 +120,7 @@ export function BoardStoryAutoNavigator() {
         behavior: reducedMotion.matches ? "instant" : "smooth" });
     };
     const readingContext = (target: EventTarget | null) => {
-      if (!(target instanceof Element) || target.closest("textarea,select,[contenteditable=true]") ||
+      if (!(target instanceof Element) || target.closest("dialog,textarea,select,[contenteditable=true]") ||
           root.dataset.boardEntered !== "true" || root.dataset.boardNavigating === "true") return null;
       const panel = target.closest<HTMLElement>("[data-board-panel][aria-hidden=false]");
       const index = panel ? panels.indexOf(panel) : -1;
@@ -204,6 +204,7 @@ export function BoardStoryAutoNavigator() {
     const onPointerDown = (event: PointerEvent) => {
       interruptWork();
       const index = activeIndex();
+      if (event.target instanceof Element && event.target.closest(".academic-profile")) return;
       if (event.pointerType !== "mouse" || event.button || isInteractiveTarget(event.target) ||
           root.dataset.boardEntered !== "true" || index < 0) return;
       const surface = boardSurface(panels[index]);

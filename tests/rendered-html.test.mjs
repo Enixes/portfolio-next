@@ -57,7 +57,7 @@ test("keeps the board story and expandable case content grounded", async () => {
   assert.doesNotMatch(workPolish, /onPointerDown|is-dragging/);
 });
 
-test("the default journey and the static academic profile link to each other", async () => {
+test("the full profile is the default board and Journey is opt-in on both routes", async () => {
   const home = await (await render()).text();
   const resume = home.match(/<nav class="resume-file"[^>]*>(.*?)<\/nav>/s)?.[1] ?? "";
   assert.match(resume, /href="https:\/\/drive\.google\.com[^"]+"[^>]*>Résumé/);
@@ -77,8 +77,16 @@ test("the default journey and the static academic profile link to each other", a
   assert.equal(response.status, 200);
   const profile = await response.text();
   assert.match(profile, /<h1[^>]*>Asu Singh<\/h1>/);
-  assert.match(profile, /href="\/#profile-board"[^>]*>Journey/);
-  assert.match(profile, /aria-current="page">Academic profile/);
+  assert.match(profile, /class="journey-start" href="\/#journey"/);
+  assert.match(home, /class="journey-start" href="#journey"/);
+  assert.match(home, /<h2 class="profile-name">Asu Singh<\/h2>/);
+  assert.match(profile, /class="floating-dock"/);
+  assert.match(profile, /href="\/#work-board"/);
+  for (const page of [home, profile]) {
+    assert.match(page, /Watch Journey/);
+    assert.doesNotMatch(page, /profile-chit-toggle|class="academic-nav"/);
+    assert.equal((page.match(/<dialog class="profile-photo-view"/g) ?? []).length, 3);
+  }
   assert.match(profile, /Current research question/);
   assert.match(profile, /10\.5281\/zenodo\.24565888/);
   assert.match(profile, /Journal submission planned/);
@@ -88,7 +96,7 @@ test("the default journey and the static academic profile link to each other", a
     "8.25/10", "Boxy Buildcon", "Alazium", "IONathon XTP 1.0", "top three", "Player of the Tournament",
     "HackBMU", "JEE Advanced", "DST INSPIRE", "Certificate of Merit", "Technical skills", "JMH",
     "PL/SQL", "Metaheuristic optimization", "Codeforces", "ICPC", "230 members",
-  ]) assert.ok(profile.includes(text), text);
+  ]) assert.ok(profile.includes(text) && home.includes(text), text);
   for (const id of ["research", "experience", "awards", "skills", "activities"]) {
     assert.ok(profile.includes(`href="#${id}"`) && profile.includes(`id="${id}"`), id);
   }

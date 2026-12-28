@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import { cv } from "@/data/cv";
 import { FurinChime } from "@/components/FurinChime";
 
@@ -25,13 +24,14 @@ function ResumeFieldFile() {
       <a href={cv.resumeUrl} target="_blank" rel="noopener noreferrer" aria-label="View Asu Singh’s résumé on Google Drive">
         Résumé <span aria-hidden="true">↗</span>
       </a>
-      <Link href="/profile">Academic CV</Link>
+      <a href="/profile">Academic CV</a>
     </nav>
   );
 }
 
-export function FloatingNavigation() {
-  const [active, setActive] = useState("top");
+export function FloatingNavigation({ standaloneProfile = false }: { standaloneProfile?: boolean }) {
+  const [active, setActive] = useState(standaloneProfile ? "profile-board" : "top");
+  const destination = (href: string) => standaloneProfile ? (href === "#profile-board" ? "#profile-top" : "/" + href) : href;
   const [open, setOpen] = useState(false);
   const [marker, setMarker] = useState({ x: 0, width: 0 });
   const linksRef = useRef<HTMLDivElement>(null);
@@ -39,6 +39,7 @@ export function FloatingNavigation() {
   const triggerRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
+    if (standaloneProfile) return;
     const root = document.documentElement;
     const update = () => setActive(root.dataset.boardEntered === "true" && root.dataset.zoomSection
       ? root.dataset.zoomSection : "top");
@@ -46,7 +47,7 @@ export function FloatingNavigation() {
     const observer = new MutationObserver(update);
     observer.observe(root, { attributes: true, attributeFilter: ["data-board-entered", "data-zoom-section"] });
     return () => observer.disconnect();
-  }, []);
+  }, [standaloneProfile]);
 
   useEffect(() => {
     const track = linksRef.current;
@@ -83,7 +84,7 @@ export function FloatingNavigation() {
   return (
     <header className="preview-header floating-header" aria-label="Primary navigation">
       <div className="floating-dock" ref={shellRef}>
-        <a className="preview-brand dock-brand" href="#top" aria-label="Asu Singh, home">
+        <a className="preview-brand dock-brand" href={destination("#top")} aria-label="Asu Singh, home">
           <span aria-hidden="true" /> ASU <span className="dock-brand-slash">/</span> SYSTEMS
         </a>
         <nav className="dock-links" aria-label="Boards" ref={linksRef}>
@@ -93,7 +94,7 @@ export function FloatingNavigation() {
             </svg>
           </span>
           {destinations.map((item) => (
-            <a key={item.id} href={item.href} data-destination={item.id} className={active === item.id ? "is-active" : undefined}
+            <a key={item.id} href={destination(item.href)} data-destination={item.id} className={active === item.id ? "is-active" : undefined}
               aria-current={active === item.id ? "location" : undefined}>
               {item.label}
             </a>
@@ -108,14 +109,14 @@ export function FloatingNavigation() {
               <span aria-hidden="true">{open ? "−" : "+"}</span>
             </button>
           </div>
-          <div className="dock-journey" hidden={active !== "profile-board"} />
+          {!standaloneProfile && <div className="dock-journey" hidden={active !== "profile-board"} />}
           <ResumeFieldFile />
           <FurinChime />
         </div>
         <nav id="dock-paper-map" className="dock-paper-map" aria-label="Board map" hidden={!open}>
           <p>Choose a corner of the board</p>
           {destinations.map((item, index) => (
-            <a key={item.id} href={item.href} className={active === item.id ? "is-active" : undefined}
+            <a key={item.id} href={destination(item.href)} className={active === item.id ? "is-active" : undefined}
               aria-current={active === item.id ? "location" : undefined} onClick={() => setOpen(false)}>
               <small>{String(index).padStart(2, "0")}</small><span>{item.label}</span><span aria-hidden="true">↗</span>
             </a>
